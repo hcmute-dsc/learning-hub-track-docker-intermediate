@@ -1,0 +1,85 @@
+uid: 01a2316f-3cf0-70b7-b49f-a2c5a880889b
+slug: release-images-quiz
+title: "Kiểm tra: digest, nhiều nền tảng, registry"
+type: quiz
+difficulty: medium
+lesson: docker-hub-vs-ghcr
+estimatedMinutes: 10
+authors: [github:TienNHM]
+spec:
+  shuffle: true
+  passScore: 0.75
+  questions:
+    - id: q1
+      type: single
+      prompt: "Hôm nay bạn pull `nginx:1.30-alpine`, một tháng sau pull lại cùng tag. Điều gì có thể xảy ra?"
+      options:
+        - "Luôn nhận đúng image cũ, vì tag có số phiên bản"
+        - "Có thể nhận image khác, vì image được build lại khi có bản vá và tag được dời sang image mới"
+        - "Docker báo lỗi vì tag đã cũ"
+      answer: 1
+      explanation: "Tag chỉ là tên trỏ tới một digest và có thể dời. Muốn chắc chắn nhận đúng image cũ thì ghim digest."
+    - id: q2
+      type: single
+      prompt: "`docker buildx imagetools inspect nginx:1.30-alpine` in ra một dòng `Digest:` trên cùng và nhiều khối dưới `Manifests:`. Bạn nên ghim digest nào trong `compose.yaml` để cả máy Windows lẫn Mac chip Apple chạy được?"
+      options:
+        - "Digest trên cùng, của image index"
+        - "Digest của khối `Platform: linux/amd64`"
+        - "Digest của khối `Platform: unknown/unknown`"
+      answer: 0
+      explanation: "Digest của index trỏ tới mọi nền tảng, mỗi máy nhận bản của mình. Ghim manifest amd64 thì máy ARM phải giả lập. Khối unknown/unknown là attestation, không phải image chạy được."
+    - id: q3
+      type: single
+      prompt: "Dòng nào ghim image đúng cách mà vẫn dễ đọc?"
+      options:
+        - "`image: nginx:1.30-alpine`"
+        - "`image: nginx:1.30-alpine@sha256:8eb04fe3…`"
+        - "`image: nginx:sha256:8eb04fe3…`"
+      answer: 1
+      explanation: "Dạng `tên:tag@sha256:…`: Docker dùng digest để tải, phần tag giúp người đọc biết đây là bản nào. Dòng thứ ba sai cú pháp: digest đi sau `@`, không sau `:`."
+    - id: q4
+      type: single
+      prompt: "`docker buildx build --platform linux/amd64,linux/arm64 -t app:1.0.0 .` báo `Multi-platform build is not supported for the docker driver`. Cách sửa?"
+      options:
+        - "Cài thêm Go trên máy"
+        - "Bật containerd image store, hoặc tạo builder có driver docker-container"
+        - "Chạy hai lệnh build riêng, mỗi lệnh một nền tảng, cùng một tag"
+      answer: 1
+      explanation: "Driver docker mặc định chỉ build nhiều nền tảng khi Docker dùng containerd image store. Chạy hai lệnh cùng tag thì lần sau ghi đè lần trước, không tạo index."
+    - id: q5
+      type: single
+      prompt: "Trong Dockerfile cross-compile, dòng `FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS build` có tác dụng gì?"
+      options:
+        - "Stage build chạy bằng CPU của máy đang build, nên go build không phải giả lập"
+        - "Image cuối cùng sẽ chạy trên CPU của máy đang build"
+        - "Bắt Docker tải image Go cho mọi nền tảng"
+      answer: 0
+      explanation: "Stage build chạy nguyên bản; GOOS và GOARCH lấy từ TARGETOS, TARGETARCH để xuất file cho CPU đích. Stage cuối không có --platform nên là nền tảng đích."
+    - id: q6
+      type: single
+      prompt: "Bạn viết `RUN GOARCH=$TARGETARCH go build …` nhưng file luôn ra amd64 khi build cho arm64. Nguyên nhân hay gặp nhất?"
+      options:
+        - "Thiếu dòng `ARG TARGETARCH` trong stage đó, nên biến rỗng"
+        - "Go không hỗ trợ arm64"
+        - "Phải dùng `ENV TARGETARCH=arm64`"
+      answer: 0
+      explanation: "BuildKit có sẵn giá trị, nhưng stage chỉ đọc được biến khi đã khai báo `ARG TARGETARCH` trong stage đó. Biến rỗng thì Go build cho CPU hiện tại."
+    - id: q7
+      type: single
+      prompt: "Bạn push lên Docker Hub lần đầu, repo chưa có: `docker push ten-ban/app:1.0.0`. Repo mới thường ở trạng thái nào?"
+      options:
+        - "Private, giống GHCR"
+        - "Public, trừ khi bạn đã đổi mặc định trong cài đặt tài khoản"
+        - "Bị từ chối vì phải tạo repo trên web trước"
+      answer: 1
+      explanation: "Docker Hub tạo repo public theo mặc định. Vì vậy phải kiểm tra image không chứa bí mật trước khi push."
+    - id: q8
+      type: multiple
+      prompt: "Image nền nào nên ưu tiên khi chọn trên Docker Hub? (chọn mọi đáp án đúng)"
+      options:
+        - "Image có huy hiệu Docker Official Image, như `postgres`"
+        - "Image có huy hiệu Verified Publisher"
+        - "`ngnix/nginx-fast` vì nhiều sao"
+        - "Image không có link mã nguồn, cập nhật lần cuối 3 năm trước"
+      answer: [0, 1]
+      explanation: "Official Image và Verified Publisher có người chịu trách nhiệm và được vá thường xuyên. `ngnix` là kiểu tên gõ nhầm (typosquatting); image cũ không có nguồn thì nhiều rủi ro."

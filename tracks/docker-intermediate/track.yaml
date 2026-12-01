@@ -37,3 +37,6 @@ modules:
   - 01-dockerfile-deep
   - 02-secure-images
   - 03-compose-dev
+  - 04-release-images
+  - 05-under-the-hood
+  - 06-final-project

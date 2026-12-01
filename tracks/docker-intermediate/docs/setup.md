@@ -75,6 +75,14 @@ Phần đánh dấu **[Tùy chọn: tài khoản]** trong bài cần thêm tài 
 
 Phần đánh dấu **[Tùy chọn: máy mạnh]** cần nhiều RAM hoặc CPU. Máy yếu thì đọc và làm phần nhẹ hơn mà bài gợi ý, hoặc dùng GitHub Codespaces như ghi ở tab **Cài đặt** của track cơ bản.
 
+**GHCR (chương 4 và dự án cuối).** Dùng lại Personal Access Token (classic) quyền `write:packages` như chương 7 của track cơ bản, đăng nhập bằng `docker login ghcr.io`. Không dán token vào bài nộp hay Discord.
+
+**Build nhiều nền tảng trên Linux (chương 4).** Docker Desktop có sẵn giả lập QEMU. Docker Engine trên Linux cần cài một lần:
+
+```bash
+docker run --privileged --rm tonistiigi/binfmt --install all
+```
+
 ## 5. Khi bị lỗi
 
 | Lỗi | Cách sửa |

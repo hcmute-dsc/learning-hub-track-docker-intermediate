@@ -1,0 +1,32 @@
+uid: 01a2316f-3cf1-7e3a-944f-821ebfabf2c4
+slug: final-project
+title: "Dự án nâng cao: nâng cấp stack của bạn"
+type: project
+difficulty: hard
+lesson: project-guide
+estimatedMinutes: 240
+requiresReview: true
+capstone: true
+# Muốn khóa theo docker-basics/final-project/final-project, nhưng validator của repo track
+# chỉ thấy track này, nên tham chiếu chéo track báo lỗi. Tạm dùng bài tập trong track.
+prerequisites:
+  - docker-intermediate/release-images/release-lab
+  - docker-intermediate/under-the-hood/voting-app-reading
+authors: [github:TienNHM]
+spec:
+  deliverable: github_repo_or_pr
+  rubric:
+    - criterion: "Chạy được: clone mới, cp .env.example .env, docker compose up -d --wait là mọi service mặc định healthy; các trang mở được"
+      weight: 20
+    - criterion: "Lúc code: develop.watch dùng đúng action (sync cho trang tĩnh, rebuild cho hello-go); docker compose up --watch chạy được và sửa file là thấy"
+      weight: 15
+    - criterion: "Tách file: umami và db nằm trong file riêng gọi bằng include; có ít nhất một service trong profiles không chạy mặc định; docker compose config không lỗi, không cảnh báo biến"
+      weight: 10
+    - criterion: "Image an toàn: hello-go multi-stage; web và hello không chạy bằng root (whoami không in root); Trivy không còn lỗ hổng CRITICAL trong image tự build, kết quả có trong PR"
+      weight: 25
+    - criterion: "Phát hành: my-site và hello-go trên GHCR với tag semver đúng (web đổi cổng là 2.0.0), package public; mọi image không tự build được ghim bằng tag và digest của index"
+      weight: 15
+    - criterion: "README: mục Lúc code (watch, profile) và mục Image (tag, digest, kết quả Trivy); người lạ làm theo được"
+      weight: 10
+    - criterion: "Quy trình nhóm: nộp bằng pull request, commit theo từng bước, có ít nhất một review của bạn khác và đã phản hồi"
+      weight: 5

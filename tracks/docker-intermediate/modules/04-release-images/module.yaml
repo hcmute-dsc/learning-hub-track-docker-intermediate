@@ -1,0 +1,11 @@
+uid: 01a2316f-3cef-7bc2-8104-2a36199e0a80
+slug: release-images
+title: "Phát hành image"
+summary: "Ghim image bằng digest để biết chắc mình đang chạy gì, build một image cho cả máy Intel/AMD lẫn ARM bằng Buildx, và đưa cùng image lên GHCR lẫn Docker Hub."
+lessons:
+  - 01-digest-and-pinning
+  - 02-multi-platform
+  - 03-docker-hub-vs-ghcr
+exercises:
+  - release-images-quiz
+  - release-lab
