@@ -4,7 +4,7 @@ Track này coi như bạn đã xong track cơ bản: biết `docker build`, `doc
 
 ## 1. Chuẩn bị chung
 
-**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"; Windows Terminal hiển thị tiếng Việt tốt hơn). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học sẽ ghi cả hai.
+**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"; Windows Terminal hiển thị tiếng Việt tốt hơn). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học hiện thành các tab **Windows / macOS / Linux**: chọn tab đúng máy bạn rồi chép lệnh.
 
 Trên Windows, **đừng dùng Git Bash** để gõ lệnh Docker: Git Bash tự đổi đường dẫn bắt đầu bằng `/` thành đường dẫn Windows, làm lệnh `-v` và `-w` báo lỗi lạ.
 

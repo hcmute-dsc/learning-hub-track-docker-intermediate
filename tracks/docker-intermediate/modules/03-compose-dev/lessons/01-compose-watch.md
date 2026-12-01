@@ -102,15 +102,23 @@ services:
 docker compose up --build --watch
 ```
 
-Compose build, chạy, rồi in dòng báo Watch đã bật. Mở terminal thứ hai:
+Compose build, chạy, rồi in dòng báo Watch đã bật. Mở terminal thứ hai. Sau mỗi lần sửa, gọi app:
 
-| Bạn sửa | Terminal 1 thấy | `curl http://localhost:3000` |
+```powershell os=windows
+curl.exe http://localhost:3000
+```
+
+```bash os=macos,linux
+curl http://localhost:3000
+```
+
+| Bạn sửa | Terminal 1 thấy | Gọi app thấy |
 | --- | --- | --- |
 | Chữ `từ Node!` trong `src/server.js` thành `từ Watch!` | `Syncing … after changes were detected`, rồi Node báo restart | thấy `từ Watch!` sau 1–2 giây |
 | `config/greeting.txt` thành `Hello` | sync rồi container khởi động lại | thấy `Hello từ Watch!` |
 | Thêm thư viện (lệnh `npm install --package-lock-only dayjs` của chương 1) | `Rebuilding service(s) …` | app chạy lại với image mới |
 
-(Windows: `curl.exe`.) Dừng bằng `Ctrl+C`, rồi `docker compose down`. Chỉ muốn xem log Watch, không xem log app: `docker compose watch`.
+Dừng bằng `Ctrl+C`, rồi `docker compose down`. Chỉ muốn xem log Watch, không xem log app: `docker compose watch`.
 
 Theo dõi cả thư mục gốc (`path: .`) thì thêm `ignore: [node_modules/]` vào luật để Compose không đụng tới `node_modules`.
 

@@ -116,7 +116,13 @@ CMD ["node", "src/server.js"]
 - `USER node`: image Node có sẵn user `node`, không cần tạo.
 - `CMD` dạng exec (bài 2).
 
-```bash
+```powershell os=windows
+docker build --build-arg APP_VERSION=1.0.0 -t hello-node:1.0.0 .
+docker run --rm -d -p 3000:3000 --name hello-node hello-node:1.0.0
+curl.exe http://localhost:3000
+```
+
+```bash os=macos,linux
 docker build --build-arg APP_VERSION=1.0.0 -t hello-node:1.0.0 .
 docker run --rm -d -p 3000:3000 --name hello-node hello-node:1.0.0
 curl http://localhost:3000
@@ -126,7 +132,7 @@ curl http://localhost:3000
 Xin chào từ Node! Phiên bản 1.0.0
 ```
 
-(Windows: `curl.exe`.) Giờ thêm một thư viện rồi build lại:
+Giờ thêm một thư viện rồi build lại:
 
 ```bash
 docker run --rm -v "${PWD}:/app" -w /app node:24-alpine npm install --package-lock-only dayjs

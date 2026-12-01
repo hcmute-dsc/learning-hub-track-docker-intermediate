@@ -7,17 +7,26 @@ Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở 
 1. Tạo repo **public** hoặc **private** tên `docker-intermediate-labs` trên GitHub, clone về máy. Tạo thư mục `hello-node` với đủ file như mục 2 và 3 của bài học. Thêm `.gitignore` có dòng `node_modules` và `.env`.
 2. Build và chạy:
 
-   ```bash
+   ```powershell os=windows
+   docker build --build-arg APP_VERSION=1.0.0 -t hello-node:1.0.0 .
+   docker run -d -p 3000:3000 --name hello-node hello-node:1.0.0
+   curl.exe http://localhost:3000
+   ```
+
+   ```bash os=macos,linux
    docker build --build-arg APP_VERSION=1.0.0 -t hello-node:1.0.0 .
    docker run -d -p 3000:3000 --name hello-node hello-node:1.0.0
    curl http://localhost:3000
    ```
-
-   (Windows: `curl.exe`.)
 3. Đọc lại `ENV` của image bằng `docker image inspect --format '{{json .Config.Env}}' hello-node:1.0.0`.
 4. Chạy thêm một container ở cổng khác, **không build lại**:
 
-   ```bash
+   ```powershell os=windows
+   docker run -d -e PORT=4000 -p 4000:4000 --name hello-node-4000 hello-node:1.0.0
+   curl.exe http://localhost:4000
+   ```
+
+   ```bash os=macos,linux
    docker run -d -e PORT=4000 -p 4000:4000 --name hello-node-4000 hello-node:1.0.0
    curl http://localhost:4000
    ```

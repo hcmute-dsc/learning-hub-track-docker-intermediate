@@ -49,13 +49,19 @@ Chuẩn bị: thêm healthcheck vào service `web` trong `hello-node/compose.yam
 
 Sửa `ports` thành `"3000:8080"` (nhầm cổng bên trong), chạy lại.
 
-```bash
+```powershell os=windows
+docker compose up -d web
+docker compose ps
+curl.exe http://localhost:3000
+```
+
+```bash os=macos,linux
 docker compose up -d web
 docker compose ps
 curl http://localhost:3000
 ```
 
-`ps` báo `(healthy)`, nhưng `curl` lỗi, thường là `Empty reply from server` hoặc `Connection reset by peer`. (Windows: `curl.exe`.)
+`ps` báo `(healthy)`, nhưng `curl` lỗi, thường là `Empty reply from server` hoặc `Connection reset by peer`.
 
 **Cách tìm:** so hai con số.
 
