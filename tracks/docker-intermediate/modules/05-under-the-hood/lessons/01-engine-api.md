@@ -132,7 +132,7 @@ Dọn: `docker rm -f api-demo`.
 | "Container chạy user thường thì không sao" | Chỉ cần đọc, ghi được socket là ra lệnh được cho daemon |
 | "Mở cổng `tcp://localhost:2375` cho tiện" | API không cần mật khẩu: chương trình nào trên máy (hoặc trên mạng, nếu mở ra ngoài) cũng điều khiển được Docker |
 
-Một số công cụ thật sự cần socket: Traefik (đọc container để tự định tuyến), Portainer (giao diện quản lý), Testcontainers (tạo container khi chạy test). Dùng chúng thì chọn image chính thức, ghim phiên bản (chương 4), và cân nhắc một **socket proxy** chỉ cho phép vài endpoint chỉ đọc.
+Một số công cụ thật sự cần socket: Trivy ở chương 2 (để quét image trên máy), Traefik (đọc container để tự định tuyến), Portainer (giao diện quản lý). Dùng chúng thì chọn image chính thức, ghim phiên bản (chương 4), và cân nhắc một **socket proxy** chỉ cho phép vài endpoint chỉ đọc.
 
 ## 6. Sai lầm thường gặp
 

@@ -65,7 +65,7 @@ USER 101
 COPY --chown=101:101 site/ /usr/share/nginx/html/
 ```
 
-**Đọc hiểu:** image gốc chạy bằng user `nginx` (uid 101). Ta tạm đổi sang `root` đúng một lệnh để giao thư mục trang web cho uid 101, rồi trả về `USER 101`. Nhờ vậy ở bước 2, Compose Watch chép file mới vào thư mục này được. Nhớ sửa `ports` thành `"8080:8080"` và healthcheck thành `http://localhost:8080/`.
+**Đọc hiểu:** image gốc chạy bằng user `nginx` (uid 101). Compose Watch (bước 2) cần user trong container **ghi được** vào thư mục đích, nên ta tạm đổi sang `root` đúng một lệnh để giao **riêng thư mục** trang web (không `-R`) cho uid 101, trả về `USER 101`, rồi chép file bằng `COPY --chown` như chương 2. Nhớ sửa `ports` thành `"8080:8080"` và healthcheck thành `http://localhost:8080/`.
 
 Đổi cổng bên trong làm hỏng cách chạy cũ (`docker run -p 8080:80 …` không còn chạy). Đó là một **breaking change** (*thay đổi phá vỡ*), nên theo semver, bản phát hành tiếp theo là **`2.0.0`**, không phải `1.x`.
 
@@ -94,7 +94,7 @@ services:
 
 **Bước 4. `hello` an toàn.** Dockerfile multi-stage, `USER` không phải root, cross-compile như chương 4. Kiểm tra: `docker compose exec hello whoami` **không** in `root`.
 
-**Bước 5. Quét.** Quét **mọi image bạn tự build** bằng Trivy như chương 2, ví dụ `trivy image --severity HIGH,CRITICAL my-site-web`. Còn CRITICAL thì đổi image nền hoặc nâng phiên bản, rồi quét lại. Dán phần tóm tắt kết quả vào mô tả PR.
+**Bước 5. Quét.** Quét **mọi image bạn tự build** bằng Trivy, đúng lệnh của chương 2 (bài "Quét lỗ hổng image"), chỉ đổi tên image cuối lệnh, ví dụ `… aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL my-site-web`. Tên image Compose tự đặt xem bằng `docker compose images`. Còn CRITICAL thì đổi image nền hoặc nâng phiên bản, rồi quét lại. Dán phần tóm tắt kết quả vào mô tả PR.
 
 **Bước 6. Ghim digest.** Với mọi image bạn **không** tự build (`umami`, `postgres`, `adminer`), đọc digest của index bằng `docker buildx imagetools inspect` và ghi dạng `tên:tag@sha256:…` (chương 4, bài "Digest và ghim phiên bản").
 
