@@ -1,0 +1,74 @@
+uid: 01a23170-108d-74ed-9c54-16a73c70116f
+slug: dockerfile-deep-quiz
+title: "Kiểm tra: ARG, ENV, ENTRYPOINT, CMD và cache mount"
+type: quiz
+difficulty: medium
+lesson: build-cache-tools
+estimatedMinutes: 10
+authors: [github:TienNHM]
+spec:
+  passScore: 0.75
+  questions:
+    - id: q1
+      type: single
+      prompt: "Dockerfile có `ARG APP_VERSION=dev` (không có ENV nào). Build bằng `--build-arg APP_VERSION=2.0.0`. Trong container đang chạy, `echo $APP_VERSION` in ra gì?"
+      options: ["2.0.0", "dev", "Chuỗi rỗng"]
+      answer: 2
+      explanation: "`ARG` chỉ có lúc build. Muốn có lúc chạy thì chép sang `ENV APP_VERSION=$APP_VERSION`."
+    - id: q2
+      type: single
+      prompt: "Image có `ENV GREETING=\"Xin chào\"`. Lệnh nào đổi lời chào cho MỘT container mà không build lại?"
+      options:
+        - "docker build --build-arg GREETING=Hello ."
+        - "docker run -e GREETING=Hello <image>"
+        - "Không đổi được, phải sửa Dockerfile"
+      answer: 1
+      explanation: "`-e` đặt biến môi trường cho container, đè giá trị ENV trong image."
+    - id: q3
+      type: multiple
+      prompt: "Truyền token bằng `--build-arg API_TOKEN=...` và dùng nó trong `RUN`. Những ai có image xem được token bằng cách nào?"
+      options:
+        - "docker history --no-trunc <image>"
+        - "Không ai, vì ARG biến mất sau khi build"
+        - "Nếu đã chép sang ENV: docker image inspect <image>"
+      answer: [0, 2]
+      explanation: "Giá trị ARG dùng trong RUN nằm trong lịch sử image; ENV nằm trong cấu hình image. Bí mật lúc build dùng `RUN --mount=type=secret`."
+    - id: q4
+      type: single
+      prompt: "Dockerfile có `ENTRYPOINT [\"echo\", \"Xin chào\"]` và `CMD [\"bạn\"]`. `docker run --rm greet An` in ra gì?"
+      options: ["Xin chào bạn", "Xin chào An", "An"]
+      answer: 1
+      explanation: "Phần gõ sau tên image thay CMD; ENTRYPOINT giữ nguyên."
+    - id: q5
+      type: single
+      prompt: "Vì sao nên viết `CMD [\"node\", \"src/server.js\"]` thay vì `CMD node src/server.js`?"
+      options:
+        - "Dạng exec làm image nhỏ hơn"
+        - "Dạng exec cho node là PID 1, nhận được SIGTERM khi docker stop và tắt gọn"
+        - "Dạng shell không chạy được trên Alpine"
+      answer: 1
+      explanation: "Dạng shell chạy qua `/bin/sh -c`; tín hiệu tới sh chứ không tới app, Docker chờ 10 giây rồi SIGKILL."
+    - id: q6
+      type: single
+      prompt: "Script entrypoint chạy vài bước chuẩn bị. Dòng cuối của nó nên là gì để CMD được chạy và nhận tín hiệu?"
+      options: ["exec \"$@\"", "echo done", "sh -c \"$@\""]
+      answer: 0
+      explanation: "`exec` thay shell bằng chương trình trong `$@` (chính là CMD), nên chương trình trở thành PID 1."
+    - id: q7
+      type: single
+      prompt: "Ghép đúng: Buildx, BuildKit, builder."
+      options:
+        - "Buildx là bộ build; BuildKit là CLI; builder là file Dockerfile"
+        - "Buildx là CLI nhận lệnh; BuildKit là bộ build chạy các bước; builder là một phiên bản BuildKit đang chạy"
+        - "Ba tên của cùng một thứ"
+      answer: 1
+      explanation: "`docker buildx ls` liệt kê các builder; mỗi builder là một BuildKit có driver riêng."
+    - id: q8
+      type: multiple
+      prompt: "Đúng về `RUN --mount=type=cache,target=/root/.npm npm ci`?"
+      options:
+        - "Thư mục /root/.npm được giữ giữa các lần build"
+        - "Thư mục cache được đưa vào image, làm image to hơn"
+        - "Khi package.json đổi, npm ci vẫn chạy lại nhưng chỉ tải gói mới"
+      answer: [0, 2]
+      explanation: "Cache mount nằm ngoài image. Layer cache bị phá khi file lock đổi, nhưng các gói đã tải vẫn còn trong cache mount."

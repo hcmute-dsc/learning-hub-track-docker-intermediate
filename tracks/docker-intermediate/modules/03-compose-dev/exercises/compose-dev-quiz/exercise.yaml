@@ -1,0 +1,77 @@
+uid: 01a23170-108f-7fb5-bca7-a0699bbcd41f
+slug: compose-dev-quiz
+title: "Kiểm tra: Compose Watch, include, profiles và healthcheck"
+type: quiz
+difficulty: medium
+lesson: compose-debugging-deep
+estimatedMinutes: 10
+authors: [github:TienNHM]
+spec:
+  passScore: 0.75
+  questions:
+    - id: q1
+      type: single
+      prompt: "App Node chạy `node --watch`. Bạn sửa một file `.js` trong `src/`. Action nào của Compose Watch hợp nhất?"
+      options: ["sync", "rebuild", "sync+restart"]
+      answer: 0
+      explanation: "Chỉ cần chép file vào container; node --watch tự khởi động lại tiến trình."
+    - id: q2
+      type: single
+      prompt: "Bạn thêm một thư viện vào `package.json`. Action nào đúng?"
+      options: ["sync", "rebuild", "sync+restart"]
+      answer: 1
+      explanation: "Thư viện được cài lúc build (npm ci), nên phải build lại image."
+    - id: q3
+      type: single
+      prompt: "Bật `sync` nhưng Compose báo `permission denied` khi chép file. Dockerfile có `COPY src ./src` rồi `USER node`. Nguyên nhân?"
+      options:
+        - "Compose Watch không chạy được với Node"
+        - "File trong image thuộc root, user node không ghi được; dùng COPY --chown=node:node"
+        - "Thiếu cờ --build"
+      answer: 1
+      explanation: "Watch chép file bằng user của container; file phải thuộc user đó."
+    - id: q4
+      type: multiple
+      prompt: "Đúng về `include` trong compose.yaml?"
+      options:
+        - "Đường dẫn tương đối trong file được include tính từ thư mục của chính file đó"
+        - "Hai file định nghĩa cùng tên service thì file sau tự đè file trước"
+        - "Dùng để ghép nhiều phần khác nhau thành một ứng dụng"
+      answer: [0, 2]
+      explanation: "Trùng tên service khi include là lỗi. Gộp và đè là cách của override / nhiều -f."
+    - id: q5
+      type: single
+      prompt: "Thư mục có compose.yaml và compose.override.yaml. Lệnh nào CHỈ dùng compose.yaml?"
+      options:
+        - "docker compose up -d"
+        - "docker compose -f compose.yaml up -d"
+        - "docker compose --profile base up -d"
+      answer: 1
+      explanation: "Khi có -f, Compose không tự đọc compose.override.yaml nữa."
+    - id: q6
+      type: single
+      prompt: "Service adminer có `profiles: [tools]`. Lệnh `docker compose up -d` sẽ…"
+      options:
+        - "Chạy cả adminer"
+        - "Không chạy adminer; cần docker compose --profile tools up -d"
+        - "Báo lỗi vì thiếu profile"
+      answer: 1
+      explanation: "Service có profiles chỉ chạy khi profile đó được bật."
+    - id: q7
+      type: single
+      prompt: "`docker compose ps` báo web `(healthy)` nhưng curl http://localhost:3000 bị `Empty reply from server`. Log: `Đang lắng nghe ở 127.0.0.1:3000`. Sửa thế nào?"
+      options:
+        - "Tăng retries của healthcheck"
+        - "Cho app nghe 0.0.0.0 thay vì 127.0.0.1"
+        - "Đổi ports thành 3000:80"
+      answer: 1
+      explanation: "127.0.0.1 trong container chỉ nhận kết nối từ chính container; kết nối từ cổng publish đi vào qua IP của container."
+    - id: q8
+      type: single
+      prompt: "Container báo unhealthy nhưng log app không có lỗi. Lệnh nào cho biết lệnh healthcheck đã in ra gì?"
+      options:
+        - "docker compose logs web"
+        - "docker inspect --format '{{json .State.Health}}' <container>"
+        - "docker compose config"
+      answer: 1
+      explanation: ".State.Health lưu các lần kiểm tra gần nhất với ExitCode và Output."
