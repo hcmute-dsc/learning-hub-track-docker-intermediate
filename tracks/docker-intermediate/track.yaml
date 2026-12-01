@@ -27,7 +27,7 @@ outcomes:
 maintainers: [github:TienNHM]
 license: CC-BY-SA-4.0
 # Thứ tự trên trang danh sách track (nhỏ đứng trước)
-position: 60
+position: 330
 # Nếu track có bài loại `code`: repo mẫu cho cả track, mỗi bài code là một thư mục trong đó.
 # starterRepo: hcmute-dsc/<slug>-exercises
 # Nếu track lấy từ nguồn khác: ghi repo và commit gốc.
