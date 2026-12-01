@@ -1,0 +1,263 @@
+# Từ vựng của track (TEACHING.md T1, CONTENT-SPECIFICATION §3.1c).
+# Site tạo từ file này: tab "Từ vựng", hộp "Từ mới trong bài" của mỗi bài (từ `terms:`
+# trong front matter của bài), và chú thích ở lần đầu từ đó xuất hiện trong bài.
+#
+#   term       bắt buộc  chữ người học gặp, giữ tiếng Anh
+#   expansion            dạng đầy đủ, khi term là viết tắt hoặc rút gọn
+#   literal              nghĩa đen của chữ, tiếng Việt
+#   meaning    bắt buộc  nó làm gì trong track này, một hai câu
+#   example              một lệnh hoặc một dòng có dùng chữ này
+#   see                  từ liên quan, phải có trong file này
+#
+# Từ đã học ở track docker-basics (image, container, layer, volume…) không lặp lại ở đây.
+# Thứ tự không quan trọng: site xếp A–Z.
+
+# ---- Chương 1: Dockerfile kỹ hơn ----
+
+- term: ARG
+  expansion: argument
+  literal: đối số
+  meaning: Biến trong Dockerfile chỉ có lúc build. Truyền giá trị bằng docker build --build-arg. Container lúc chạy không thấy nó.
+  example: ARG APP_VERSION=dev
+  see: [ENV, build arg]
+
+- term: ENV
+  expansion: environment
+  literal: môi trường
+  meaning: Biến môi trường được ghi vào image, có cả lúc build và lúc chạy. Đè lúc chạy bằng docker run -e. Ai có image cũng đọc được, nên không để mật khẩu ở đây.
+  example: ENV NODE_ENV=production
+  see: [ARG]
+
+- term: build arg
+  expansion: build argument
+  literal: đối số lúc build
+  meaning: Giá trị truyền cho một ARG khi build. Giá trị dùng trong RUN bị ghi vào lịch sử image (docker history).
+  example: docker build --build-arg APP_VERSION=1.2.0 -t app .
+  see: [ARG, secret mount]
+
+- term: inspect
+  literal: xem xét kỹ
+  meaning: Lệnh in mọi thông tin của image hay container dạng JSON. Cờ --format lọc lấy một phần.
+  example: docker image inspect --format '{{json .Config.Env}}' app
+  see: [ENV]
+
+- term: secret mount
+  literal: gắn bí mật
+  meaning: Cách đưa file bí mật vào đúng một lệnh RUN lúc build mà không ghi vào layer nào. File nằm ở /run/secrets/<id>.
+  example: RUN --mount=type=secret,id=api_token cat /run/secrets/api_token
+  see: [build arg, cache mount]
+
+- term: ENTRYPOINT
+  literal: điểm vào
+  meaning: Chương trình chính của container. Phần gõ sau tên image trong docker run trở thành đối số của nó. Đổi bằng --entrypoint.
+  example: ENTRYPOINT ["echo", "Xin chào"]
+  see: [exec form, PID 1]
+
+- term: exec form
+  literal: dạng thực thi
+  meaning: Cách viết CMD, ENTRYPOINT, RUN dạng mảng JSON. Docker chạy thẳng chương trình, không qua shell, nên chương trình là PID 1 và nhận được tín hiệu.
+  example: CMD ["node", "src/server.js"]
+  see: [shell form, PID 1]
+
+- term: shell form
+  literal: dạng shell
+  meaning: Cách viết lệnh như gõ trong terminal. Docker chạy qua /bin/sh -c, dùng được biến và &&, nhưng app không phải PID 1.
+  example: RUN npm ci && npm run build
+  see: [exec form]
+
+- term: PID 1
+  expansion: process ID 1
+  literal: tiến trình số 1
+  meaning: Tiến trình đầu tiên trong container. Nó nhận tín hiệu từ docker stop; nó thoát thì container dừng.
+  see: [signal, exec form]
+
+- term: signal
+  literal: tín hiệu
+  meaning: Thông báo hệ điều hành gửi cho tiến trình. docker stop gửi SIGTERM (xin tắt), chờ 10 giây rồi gửi SIGKILL (tắt ngay).
+  example: process.on('SIGTERM', () => server.close())
+  see: [PID 1]
+
+- term: BuildKit
+  meaning: Bộ build thật sự của Docker. Đọc Dockerfile, chạy các bước song song khi được, giữ cache, hỗ trợ RUN --mount.
+  see: [Buildx, builder]
+
+- term: Buildx
+  expansion: build extended
+  literal: build mở rộng
+  meaning: Plugin CLI nhận lệnh build của bạn và gửi cho một builder. docker build hiện nay chính là docker buildx build.
+  example: docker buildx ls
+  see: [BuildKit, builder]
+
+- term: builder
+  literal: thợ xây, bộ build
+  meaning: Một phiên bản BuildKit đang chạy, có driver và các nền tảng build được riêng. Docker Desktop có sẵn builder desktop-linux.
+  example: docker buildx ls
+  see: [BuildKit, Buildx]
+
+- term: cache mount
+  literal: gắn thư mục cache
+  meaning: Thư mục cache (như /root/.npm) được giữ giữa các lần build nhưng không vào image. Thư viện đã tải không phải tải lại.
+  example: RUN --mount=type=cache,target=/root/.npm npm ci
+  see: [BuildKit, secret mount]
+
+- term: docker init
+  expansion: initialize
+  literal: khởi tạo
+  meaning: Lệnh của Docker Desktop hỏi vài câu rồi sinh Dockerfile, .dockerignore, compose.yaml. Là bản nháp, phải đọc lại trước khi dùng.
+  example: docker init
+
+# ---- Chương 2: Image nhỏ và an toàn ----
+
+- term: build target
+  literal: đích build
+  meaning: Stage được chọn để build tới, bằng cờ --target. BuildKit chỉ build stage đó và các stage nó cần.
+  example: docker build --target test .
+  see: [distroless]
+
+- term: Vite
+  literal: nhanh (tiếng Pháp)
+  meaning: Công cụ build front-end hay dùng với React, Vue. vite build tạo các file tĩnh trong thư mục dist/.
+  example: npm run build
+
+- term: slim
+  literal: mảnh, gọn
+  meaning: Bản image Debian đã bỏ bớt gói, có shell và thư viện C glibc. Lớn hơn alpine, ít lỗi tương thích hơn.
+  example: node:24-slim
+  see: [distroless, scratch]
+
+- term: distroless
+  literal: không có bản phân phối Linux
+  meaning: Image nền do Google làm, chỉ có app và thứ app cần, không có shell hay trình cài gói. Ít thứ để tấn công.
+  example: gcr.io/distroless/static-debian13:nonroot
+  see: [scratch, slim, attack surface]
+
+- term: scratch
+  literal: làm từ đầu
+  meaning: Image rỗng hoàn toàn. Hợp cho file chạy tự chứa (Go). Không có /etc/passwd, không có chứng chỉ HTTPS.
+  example: FROM scratch
+  see: [distroless]
+
+- term: attack surface
+  literal: bề mặt tấn công
+  meaning: "Tổng những chỗ kẻ xấu có thể lợi dụng: phần mềm trong image, cổng mở, quyền của tiến trình. Càng nhỏ càng an toàn."
+  see: [distroless, unprivileged]
+
+- term: UID
+  expansion: user identifier
+  literal: số hiệu người dùng
+  meaning: Số Linux dùng để kiểm tra quyền. Root có UID 0. Lệnh id in ra UID của tiến trình đang chạy.
+  example: docker run --rm --user node node:24-alpine id
+  see: [chown]
+
+- term: chown
+  expansion: change owner
+  literal: đổi chủ
+  meaning: Đổi chủ của file. Trong Dockerfile dùng COPY --chown=user:group để file có chủ đúng ngay khi chép, không thêm layer.
+  example: COPY --chown=app:app notes.txt .
+  see: [UID]
+
+- term: unprivileged
+  literal: không có đặc quyền
+  meaning: Chạy không cần root. Image nginxinc/nginx-unprivileged chạy bằng user nginx (UID 101) và nghe cổng 8080.
+  example: nginxinc/nginx-unprivileged:1.30-alpine
+  see: [attack surface, UID]
+
+- term: vulnerability
+  literal: lỗ hổng, điểm yếu
+  meaning: Lỗi trong phần mềm mà kẻ xấu lợi dụng được. Máy quét tìm lỗ hổng đã công bố trong các gói của image.
+  see: [CVE, severity]
+
+- term: CVE
+  expansion: Common Vulnerabilities and Exposures
+  literal: danh sách lỗ hổng chung
+  meaning: Mã số toàn cầu cho một lỗ hổng đã công bố, dạng CVE-năm-số. Mọi công cụ quét dùng chung mã này.
+  see: [vulnerability, Trivy]
+
+- term: Trivy
+  meaning: Máy quét lỗ hổng mã nguồn mở của Aqua Security. Chạy được bằng image aquasec/trivy, không cần tài khoản.
+  example: docker run --rm aquasec/trivy:0.77.0 image nginx:1.30-alpine
+  see: [CVE, Docker Scout]
+
+- term: severity
+  literal: mức độ nghiêm trọng
+  meaning: Mức của một lỗ hổng, từ cao xuống thấp CRITICAL, HIGH, MEDIUM, LOW. Ưu tiên sửa CRITICAL và HIGH trước.
+  example: --severity HIGH,CRITICAL
+  see: [vulnerability]
+
+- term: Docker Scout
+  meaning: Máy quét lỗ hổng của Docker, có trong Docker Desktop, cần đăng nhập tài khoản Docker.
+  example: docker scout quickview app
+  see: [Trivy]
+
+# ---- Chương 3: Compose cho lúc code ----
+
+- term: Compose Watch
+  literal: Compose theo dõi
+  meaning: Tính năng của Compose (2.22 trở lên) theo dõi file trên máy và tự cập nhật container khi file đổi. Khai báo trong develop.watch, chạy bằng docker compose up --watch.
+  example: docker compose up --watch
+  see: [sync, rebuild, sync+restart]
+
+- term: sync
+  literal: đồng bộ
+  meaning: Action của Compose Watch chép file vừa đổi vào container đang chạy. Hợp với code mà app tự nạp lại.
+  example: "action: sync"
+  see: [Compose Watch, hot reload]
+
+- term: rebuild
+  literal: build lại
+  meaning: Action của Compose Watch build lại image và thay container. Dùng khi thư viện hoặc Dockerfile đổi.
+  example: "action: rebuild"
+  see: [Compose Watch]
+
+- term: sync+restart
+  literal: đồng bộ rồi khởi động lại
+  meaning: Action của Compose Watch chép file rồi khởi động lại container. Dùng cho file cấu hình app chỉ đọc lúc khởi động.
+  example: "action: sync+restart"
+  see: [Compose Watch, sync]
+
+- term: hot reload
+  literal: nạp lại nóng
+  meaning: App tự áp dụng code mới ngay khi file đổi, không cần khởi động lại container. Ví dụ node --watch.
+  example: node --watch src/server.js
+  see: [sync]
+
+- term: include
+  literal: bao gồm
+  meaning: Khóa đầu compose.yaml nạp file Compose khác thành một phần của ứng dụng. Mỗi file giữ thư mục riêng; trùng tên service là lỗi.
+  example: "include: [analytics/compose.yaml]"
+  see: [override]
+
+- term: override
+  literal: ghi đè
+  meaning: File compose.override.yaml được Compose tự đọc và gộp vào compose.yaml, thường để thêm phần chỉ dùng lúc code.
+  example: docker compose -f compose.yaml up -d
+  see: [merge, include]
+
+- term: merge
+  literal: gộp
+  meaning: "Cách Compose ghép nhiều file: giá trị đơn bị file sau thay, danh sách như ports được cộng lại."
+  example: docker compose config
+  see: [override]
+
+- term: profile
+  literal: hồ sơ, chế độ
+  meaning: Nhãn gắn cho service để nó chỉ chạy khi bật profile đó, ví dụ công cụ xem database.
+  example: docker compose --profile tools up -d
+  see: [include]
+
+- term: start_period
+  literal: thời gian khởi động
+  meaning: Khoảng thời gian đầu của healthcheck mà lỗi không bị tính; thành công thì container healthy ngay. Đặt dài hơn thời gian app khởi động.
+  example: "start_period: 20s"
+
+- term: loopback
+  literal: vòng lặp lại
+  meaning: Địa chỉ 127.0.0.1 (localhost), chỉ nhận kết nối từ chính nơi đó. Trong container, nó là chính container, không phải máy bạn.
+  example: curl http://127.0.0.1:3000
+  see: [bind address]
+
+- term: bind address
+  literal: địa chỉ gắn
+  meaning: Địa chỉ server nghe kết nối. Trong container phải là 0.0.0.0 (mọi địa chỉ) thì cổng publish mới tới được app.
+  example: app.listen(3000, '0.0.0.0')
+  see: [loopback]

@@ -1,0 +1,39 @@
+# Track (lộ trình). Đặc tả đầy đủ: CONTENT-SPECIFICATION §3.1
+# https://github.com/hcmute-dsc/learning-hub-docs/blob/main/docs/product/CONTENT-SPECIFICATION.md
+#
+# Chạy `node tools/init-track.mjs <slug> "<tên track>" <github-của-bạn>` một lần sau khi tạo
+# repo từ template: lệnh đó đổi slug, tên, maintainer và sinh uid mới cho mọi file.
+
+# Khóa của track trong database. Sinh một lần, KHÔNG BAO GIỜ đổi (đổi là mất tiến độ học).
+uid: 01a2316b-7ec1-73a4-9b16-689ec8f1d225
+# Đường dẫn trên web: /tracks/<slug>. Trùng tên thư mục tracks/<slug>/ và tên repo learning-hub-track-<slug>.
+slug: docker-intermediate
+title: "Docker nâng cao: build tốt hơn, Compose cho dev, image an toàn"
+# 1–2 câu, hiện ở trang danh sách track
+summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dockerfile kỹ hơn, làm image nhỏ và an toàn, dùng Compose Watch khi code, phát hành image nhiều nền tảng và hiểu Docker bên dưới."
+language: vi
+# beginner | intermediate | advanced
+level: intermediate
+estimatedHours: 14
+tags: [docker, compose, devops]
+# Học xong track, người học làm được gì (2–5 ý, bắt đầu bằng động từ)
+outcomes:
+  - "Viết Dockerfile dùng đúng ENV, ARG, ENTRYPOINT, CMD và cache mount"
+  - "Làm image multi-stage, không chạy bằng root và quét lỗ hổng bằng Trivy"
+  - "Dùng Compose Watch, include và profiles cho môi trường lúc code"
+  - "Phát hành image có digest, nhiều nền tảng, trên GHCR hoặc Docker Hub"
+  - "Giải thích Docker Engine API và orchestration ở mức khái niệm"
+# Người duyệt nội dung của track, dạng github:<tên>. Phải khớp với CODEOWNERS.
+maintainers: [github:TienNHM]
+license: CC-BY-SA-4.0
+# Thứ tự trên trang danh sách track (nhỏ đứng trước)
+position: 330
+# Nếu track có bài loại `code`: repo mẫu cho cả track, mỗi bài code là một thư mục trong đó.
+# starterRepo: hcmute-dsc/<slug>-exercises
+# Nếu track lấy từ nguồn khác: ghi repo và commit gốc.
+# source: { repo: owner/name, commit: <40 ký tự> }
+# Thứ tự chương = thứ tự trong danh sách này (tên thư mục trong modules/)
+modules:
+  - 01-dockerfile-deep
+  - 02-secure-images
+  - 03-compose-dev

@@ -1,0 +1,76 @@
+uid: 01a23170-108d-7aec-b341-bb5c41d5832c
+slug: secure-images-quiz
+title: "Kiểm tra: multi-stage, non-root và quét lỗ hổng"
+type: quiz
+difficulty: medium
+lesson: image-scanning
+estimatedMinutes: 10
+authors: [github:TienNHM]
+spec:
+  passScore: 0.75
+  questions:
+    - id: q1
+      type: single
+      prompt: "Dockerfile có các stage deps, test, build, runtime (runtime chỉ COPY --from=build). Chạy `docker build -t app .`. Stage test có chạy không?"
+      options:
+        - "Có, Docker chạy mọi stage theo thứ tự"
+        - "Không, BuildKit chỉ build các stage mà stage cuối cần"
+        - "Chỉ chạy nếu test có lỗi"
+      answer: 1
+      explanation: "Muốn chạy test thì `docker build --target test .`."
+    - id: q2
+      type: single
+      prompt: "Image cuối của app Vite (React/Vue) nên chứa gì?"
+      options:
+        - "Node, node_modules và mã nguồn để chạy vite dev"
+        - "nginx và thư mục dist/ đã build"
+        - "Cả hai, cho chắc"
+      answer: 1
+      explanation: "Lúc chạy chỉ cần file tĩnh trong dist/ và một web server."
+    - id: q3
+      type: multiple
+      prompt: "Đúng về image nền distroless và scratch?"
+      options:
+        - "Không có shell, nên CMD/ENTRYPOINT phải viết dạng exec"
+        - "scratch có sẵn chứng chỉ HTTPS"
+        - "Ít phần mềm hơn nên ít chỗ để tấn công hơn"
+      answer: [0, 2]
+      explanation: "scratch trống hoàn toàn; distroless static có chứng chỉ HTTPS, tzdata và /etc/passwd."
+    - id: q4
+      type: single
+      prompt: "App chạy bằng USER app báo `Permission denied` khi ghi vào /data/uploads. Cách sửa tốt nhất?"
+      options:
+        - "RUN chmod -R 777 /data"
+        - "Bỏ dòng USER app"
+        - "Chép thư mục đó bằng COPY --chown=app:app, chỉ cho thư mục cần ghi"
+      answer: 2
+      explanation: "COPY mặc định tạo file thuộc root. --chown đặt đúng chủ ngay khi chép, không thêm layer và không mở toang quyền."
+    - id: q5
+      type: single
+      prompt: "Linux thật sự kiểm tra gì để quyết định một tiến trình có quyền?"
+      options: ["Tên user", "UID (số hiệu user)", "Tên container"]
+      answer: 1
+      explanation: "Root có UID 0. Nhiều nền tảng yêu cầu USER là số khác 0."
+    - id: q6
+      type: single
+      prompt: "Đổi stage cuối sang `nginxinc/nginx-unprivileged:1.30-alpine`. Lệnh chạy đúng là?"
+      options:
+        - "docker run -p 8080:80 <image>"
+        - "docker run -p 8080:8080 <image>"
+        - "docker run --user root -p 8080:80 <image>"
+      answer: 1
+      explanation: "Bản unprivileged nghe cổng 8080 bên trong container."
+    - id: q7
+      type: single
+      prompt: "Trivy báo một lỗ hổng HIGH có `Status: fixed`, `Fixed Version: 1.2.4-r0`. Việc nên làm?"
+      options:
+        - "Bỏ qua vì không phải CRITICAL"
+        - "Build lại với --pull hoặc nâng image nền để có bản 1.2.4-r0, rồi quét lại"
+        - "Xóa image khỏi máy"
+      answer: 1
+      explanation: "Đã có bản sửa thì nâng lên và quét lại để kiểm chứng."
+    - id: q8
+      type: short_text
+      prompt: "Cờ nào của docker build bắt Docker tải lại image nền mới nhất của cùng tag thay vì dùng bản cũ trên máy?"
+      answer: ["--pull", "pull"]
+      explanation: "`docker build --pull -t app .` lấy bản vá mới nhất của image nền."
