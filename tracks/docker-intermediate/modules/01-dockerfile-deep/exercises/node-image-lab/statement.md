@@ -29,7 +29,7 @@ Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở 
    docker stop hello-node
    ```
 
-   Dòng có `PID` bằng `1` phải là `node src/server.js`. `docker stop` xong trong 1–2 giây nhờ dạng exec và dòng `process.on('SIGTERM', …)`.
+   `ps` (*process status*, trạng thái tiến trình) liệt kê các tiến trình đang chạy trong container. Dòng có `PID` bằng `1` phải là `node src/server.js`. `docker stop` xong trong 1–2 giây nhờ dạng exec và dòng `process.on('SIGTERM', …)`.
 6. Thêm thư viện `dayjs` (lệnh ở mục 3 bài học), build lại với `APP_VERSION=1.0.1`. Trong log build, tìm bước `npm ci`: nó chạy lại, không có chữ `CACHED`.
 7. Dọn dẹp: `docker rm -f hello-node hello-node-4000`. Commit và push thư mục `hello-node`.
 

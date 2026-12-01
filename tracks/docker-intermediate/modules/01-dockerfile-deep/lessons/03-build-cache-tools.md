@@ -67,7 +67,7 @@ const server = app.listen(port, host, () => console.log(`Đang lắng nghe ở $
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
 ```
 
-**Đọc hiểu:** web server nhỏ dùng thư viện `express`, nghe cổng 3000. Đường `/health` để healthcheck (chương 3). Dòng cuối tắt gọn khi nhận `SIGTERM` (bài trước).
+**Đọc hiểu:** web server nhỏ dùng thư viện `express`. Cổng và địa chỉ nghe đọc từ biến môi trường `PORT`, `HOST` (không có thì dùng `3000` và `0.0.0.0`), nên đổi được lúc chạy bằng `docker run -e PORT=4000`. Đường `/health` để healthcheck (chương 3). Dòng cuối tắt gọn khi nhận `SIGTERM` (bài trước).
 
 Tạo file khóa phiên bản `package-lock.json` bằng một container Node:
 
