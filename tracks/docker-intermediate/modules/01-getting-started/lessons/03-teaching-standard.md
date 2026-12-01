@@ -1,5 +1,5 @@
 ---
-uid: 00000000-0000-4000-8000-000000000103
+uid: 01a2316b-7ec0-7d2f-ae37-b6540c26f7bd
 slug: teaching-standard
 title: "Bài mẫu: dạy theo chuẩn dễ hiểu"
 estimatedMinutes: 15
@@ -8,9 +8,9 @@ objectives:
   - "Khai báo được từ mới, viết được phần đọc hiểu và sơ đồ trạng thái cho bài của mình"
 # Bài cần học trước, dạng <track>/<module>/<slug>
 prerequisites:
-  - example-track/getting-started/writing-lessons
+  - docker-intermediate/getting-started/writing-lessons
 authors: [github:TienNHM]
-# Từ bài này giới thiệu (Tiêu chí T1). Mỗi từ phải có trong tracks/example-track/glossary.yaml.
+# Từ bài này giới thiệu (Tiêu chí T1). Mỗi từ phải có trong tracks/docker-intermediate/glossary.yaml.
 # Site tự làm hộp "Từ mới trong bài" (thu gọn, cuối bài) theo thứ tự này, và gạch chân chấm lần đầu
 # mỗi từ xuất hiện trong câu văn (không tính trong code và tiêu đề).
 terms: [repository, init, stage, commit, untracked]
@@ -28,7 +28,7 @@ Bài này dùng ví dụ "tạo commit đầu tiên với Git" để cho thấy 
 
 <!--
 Tiêu chí T1: hộp "Từ mới trong bài" không viết ở đây. Site tạo nó từ `terms:` ở front matter
-và tracks/example-track/glossary.yaml. Trong bài, vẫn giải thích chữ ở lần đầu nó xuất hiện,
+và tracks/docker-intermediate/glossary.yaml. Trong bài, vẫn giải thích chữ ở lần đầu nó xuất hiện,
 và viết nó trong câu văn (không chỉ trong code) để site gạch chân và chú thích được.
 -->
 

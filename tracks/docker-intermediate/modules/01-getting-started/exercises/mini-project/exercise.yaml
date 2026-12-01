@@ -1,5 +1,5 @@
 # Bài tập dự án: người học nộp link, mentor chấm theo rubric.
-uid: 00000000-0000-4000-8000-000000000203
+uid: 01a2316b-7eba-7814-bf6b-e293c7ac9706
 slug: mini-project
 title: "Dự án nhỏ"
 type: project
@@ -9,7 +9,7 @@ estimatedMinutes: 60
 requiresReview: true       # mặc định true với project
 # Bài tập phải làm xong trước, dạng <track>/<module>/<slug>
 prerequisites:
-  - example-track/getting-started/welcome-quiz
+  - docker-intermediate/getting-started/welcome-quiz
 authors: [github:TienNHM]
 spec:
   deliverable: github_repo_or_pr   # github_repo_or_pr | link

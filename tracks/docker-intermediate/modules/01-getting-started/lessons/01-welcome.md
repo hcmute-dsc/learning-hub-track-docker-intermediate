@@ -1,6 +1,6 @@
 ---
 # Bài học. Đặc tả: CONTENT-SPECIFICATION §3.3
-uid: 00000000-0000-4000-8000-000000000101
+uid: 01a2316b-7ebe-79a6-af99-48509db2a540
 slug: welcome
 title: "Chào mừng đến với track"
 estimatedMinutes: 10

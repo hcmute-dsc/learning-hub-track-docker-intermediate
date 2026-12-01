@@ -1,5 +1,5 @@
 ---
-uid: 00000000-0000-4000-8000-000000000102
+uid: 01a2316b-7ebf-73bc-96ea-c5e77d083376
 slug: writing-lessons
 title: "Viết một bài học"
 estimatedMinutes: 15
@@ -7,7 +7,7 @@ objectives:
   - "Dùng được tiêu đề, khối code, bảng và ảnh trong bài học"
 # Bài cần học trước, dạng <track>/<module>/<slug>
 prerequisites:
-  - example-track/getting-started/welcome
+  - docker-intermediate/getting-started/welcome
 authors: [github:TienNHM]
 ---
 
