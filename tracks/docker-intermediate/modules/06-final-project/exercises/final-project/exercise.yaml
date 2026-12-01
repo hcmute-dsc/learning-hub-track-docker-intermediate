@@ -10,6 +10,8 @@ capstone: true
 # Muốn khóa theo docker-basics/final-project/final-project, nhưng validator của repo track
 # chỉ thấy track này, nên tham chiếu chéo track báo lỗi. Tạm dùng bài tập trong track.
 prerequisites:
+  - docker-intermediate/secure-images/secure-image-lab
+  - docker-intermediate/compose-dev/compose-dev-lab
   - docker-intermediate/release-images/release-lab
   - docker-intermediate/under-the-hood/voting-app-reading
 authors: [github:TienNHM]
