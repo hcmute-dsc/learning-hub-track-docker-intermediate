@@ -1,0 +1,76 @@
+uid: 01a2316f-3cf1-7c59-8d05-4707c381585a
+slug: under-the-hood-quiz
+title: "Kiểm tra: Engine API và orchestration"
+type: quiz
+difficulty: easy
+lesson: orchestration
+estimatedMinutes: 8
+authors: [github:TienNHM]
+spec:
+  shuffle: true
+  passScore: 0.75
+  questions:
+    - id: q1
+      type: single
+      prompt: "Bạn tạo container bằng `docker run`, và nó hiện ngay trong Dashboard của Docker Desktop. Vì sao?"
+      options:
+        - "Docker Desktop đọc lịch sử lệnh của terminal"
+        - "CLI và Docker Desktop đều gọi cùng Engine API của một daemon"
+        - "Mỗi công cụ có daemon riêng, chúng đồng bộ với nhau mỗi phút"
+      answer: 1
+      explanation: "Daemon giữ mọi container. CLI, Compose, Docker Desktop chỉ là các client hỏi cùng một API."
+    - id: q2
+      type: single
+      prompt: "`docker version` chỉ in phần Client rồi báo `failed to connect to the docker API`. Điều đó cho biết gì?"
+      options:
+        - "Lệnh docker chưa được cài"
+        - "Client có, nhưng không kết nối được tới daemon, thường vì Docker Desktop chưa chạy"
+        - "API version của client quá mới"
+      answer: 1
+      explanation: "Phần Client in được nghĩa là CLI đã cài. Không có phần Server nghĩa là không gọi được daemon qua socket hay named pipe."
+    - id: q3
+      type: single
+      prompt: "Lệnh `curl --unix-socket /var/run/docker.sock http://localhost/containers/json` làm gì?"
+      options:
+        - "Gọi một web server đang chạy ở cổng 80 của máy"
+        - "Gửi yêu cầu GET tới Engine API qua socket, nhận danh sách container đang chạy dạng JSON"
+        - "Xóa mọi container đang chạy"
+      answer: 1
+      explanation: "`--unix-socket` đưa yêu cầu HTTP qua socket; `localhost` chỉ để đủ cú pháp URL. Endpoint `/containers/json` giống `docker ps`."
+    - id: q4
+      type: single
+      prompt: "Một `compose.yaml` trên mạng có dòng `- /var/run/docker.sock:/var/run/docker.sock:ro`. Nhận định nào đúng?"
+      options:
+        - "An toàn, vì `:ro` chỉ cho đọc"
+        - "Container đó điều khiển được Docker, tức gần như có quyền root trên máy; `:ro` không ngăn được việc gửi lệnh"
+        - "Chỉ nguy hiểm trên Windows"
+      answer: 1
+      explanation: "`:ro` chỉ chặn sửa file socket, không chặn gửi yêu cầu qua nó. Ai dùng được socket thì tạo được container gắn cả ổ đĩa máy chủ."
+    - id: q5
+      type: single
+      prompt: "Máy chủ chạy Compose bị mất điện. Điều gì xảy ra với trang web?"
+      options:
+        - "Compose tự chuyển container sang máy khác"
+        - "Trang web ngừng tới khi máy đó chạy lại; Compose chỉ biết một máy"
+        - "Kubernetes tự bật lên thay"
+      answer: 1
+      explanation: "Compose không phải orchestrator: không có cluster, không có node khác để chuyển container sang."
+    - id: q6
+      type: single
+      prompt: "\"Desired state\" trong orchestration nghĩa là gì?"
+      options:
+        - "Bạn khai báo muốn gì (ví dụ 3 replica bản 1.4.0), orchestrator liên tục sửa thực tế cho khớp"
+        - "Trạng thái container lúc vừa tạo"
+        - "Bản sao lưu của database"
+      answer: 0
+      explanation: "Bạn không ra lệnh từng bước. Orchestrator so sánh mong muốn với thực tế và tự tạo, xóa, thay container."
+    - id: q7
+      type: multiple
+      prompt: "Việc nào là việc của orchestrator? (chọn mọi đáp án đúng)"
+      options:
+        - "Tạo lại container ở node khác khi một node chết"
+        - "Đổi số replica của một service"
+        - "Thay từng replica bằng bản mới mà không ngắt dịch vụ"
+        - "Viết Dockerfile cho ứng dụng"
+      answer: [0, 1, 2]
+      explanation: "Self-healing, scale và rolling update là ba việc chính. Dockerfile vẫn là việc của người viết ứng dụng."

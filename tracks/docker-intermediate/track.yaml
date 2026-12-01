@@ -34,4 +34,6 @@ position: 330
 # source: { repo: owner/name, commit: <40 ký tự> }
 # Thứ tự chương = thứ tự trong danh sách này (tên thư mục trong modules/)
 modules:
-  - 01-getting-started
+  - 04-release-images
+  - 05-under-the-hood
+  - 06-final-project

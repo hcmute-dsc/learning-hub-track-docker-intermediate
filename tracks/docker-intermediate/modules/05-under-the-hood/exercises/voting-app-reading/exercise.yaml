@@ -1,0 +1,18 @@
+uid: 01a2316f-3cf1-7e89-9652-65798384cdb4
+slug: voting-app-reading
+title: "Đọc hiểu một hệ nhiều service: example-voting-app"
+type: self_check
+difficulty: medium
+lesson: orchestration
+estimatedMinutes: 45
+authors: [github:TienNHM]
+spec:
+  checklist:
+    - "Đã clone dockersamples/example-voting-app và chạy được bằng docker compose up -d --wait"
+    - "Đã bình chọn ở http://localhost:8080 và thấy kết quả đổi ở http://localhost:8081"
+    - "Đã vẽ sơ đồ: service nào gửi dữ liệu cho service nào, qua network nào"
+    - "Trả lời được: có mấy service chạy mặc định, viết bằng ngôn ngữ nào, vì sao service seed không chạy"
+    - "Trả lời được: service nào có healthcheck, kiểm tra bằng cách nào, và ai chờ ai bằng condition: service_healthy"
+    - "Trả lời được: dữ liệu bình chọn nằm ở volume nào, và mất gì khi chạy docker compose down -v"
+    - "Đã chỉ ra một chỗ trong repo dùng kiến thức của chương 4 (BUILDPLATFORM, TARGETARCH) và một chỗ dùng build target"
+    - "Đã dọn bằng docker compose down -v"
