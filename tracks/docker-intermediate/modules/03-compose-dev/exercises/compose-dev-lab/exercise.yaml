@@ -1,0 +1,20 @@
+uid: 01a23170-108f-7483-b4b6-821a0ce9c4e3
+slug: compose-dev-lab
+title: "Thực hành: môi trường code bằng Compose"
+type: self_check
+difficulty: medium
+lesson: compose-debugging-deep
+estimatedMinutes: 50
+prerequisites:
+  - docker-intermediate/dockerfile-deep/node-image-lab
+authors: [github:TienNHM]
+spec:
+  checklist:
+    - "hello-node có compose.yaml (web + include analytics) và compose.override.yaml (develop.watch với sync, sync+restart, rebuild)"
+    - "docker compose up --build --watch chạy; đã thử cả ba action và thấy kết quả bằng curl"
+    - "analytics/compose.yaml chạy Umami + Postgres; analytics/.env nằm trong .gitignore, có analytics/.env.example"
+    - "adminer chỉ chạy khi có --profile tools và đăng nhập được vào Postgres"
+    - "docker compose config gộp đúng; docker compose -f compose.yaml config không có node --watch"
+    - "web có healthcheck; đã tạo lại ca 127.0.0.1 hoặc ca sai cổng, tìm ra nguyên nhân bằng ps, logs, exec và sửa"
+    - "Đã đọc .State.Health bằng docker inspect"
+    - "README.md của hello-node ghi cách chạy lúc code và lúc chạy thật"

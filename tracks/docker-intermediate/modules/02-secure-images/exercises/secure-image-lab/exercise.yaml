@@ -1,0 +1,19 @@
+uid: 01a23170-108f-75fd-a00b-4a7af8bcf9f6
+slug: secure-image-lab
+title: "Thực hành: image front-end nhỏ, không root và đã quét"
+type: self_check
+difficulty: medium
+lesson: image-scanning
+estimatedMinutes: 45
+prerequisites:
+  - docker-intermediate/dockerfile-deep/node-image-lab
+authors: [github:TienNHM]
+spec:
+  checklist:
+    - "Thư mục hello-vite trong repo docker-intermediate-labs có Dockerfile bốn stage (deps, test, build, runtime) và .dockerignore"
+    - "docker build --target test chạy test; làm test sai thì build thất bại, sửa lại thì qua"
+    - "Stage runtime dùng nginxinc/nginx-unprivileged, chạy với -p 8080:8080 và mở được trang"
+    - "docker exec cho id thấy uid=101(nginx), không phải root"
+    - "Đã quét hello-vite bằng Trivy (HIGH, CRITICAL) và ghi số lỗ hổng vào SECURITY.md của thư mục"
+    - "Đã quét hello-go:single và hello-go:multi (hoặc hello-go:distroless), ghi số và giải thích vì sao khác nhau"
+    - "Đã thử một cách sửa (--pull hoặc nâng image nền), quét lại và ghi kết quả trước/sau"

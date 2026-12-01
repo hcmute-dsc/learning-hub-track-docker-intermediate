@@ -1,0 +1,17 @@
+uid: 01a23170-108d-77a6-af56-be0104ecea49
+slug: node-image-lab
+title: "Thực hành: image Node có phiên bản, CMD đúng và cache mount"
+type: self_check
+difficulty: medium
+lesson: build-cache-tools
+estimatedMinutes: 40
+authors: [github:TienNHM]
+spec:
+  checklist:
+    - "Có repo docker-intermediate-labs trên GitHub với thư mục hello-node (package.json, package-lock.json, src/server.js, .dockerignore, Dockerfile)"
+    - "Build bằng --build-arg APP_VERSION=1.0.0 và curl tới http://localhost:3000 thấy Phiên bản 1.0.0"
+    - "docker image inspect cho thấy APP_VERSION=1.0.0 trong .Config.Env"
+    - "Chạy với -e PORT=4000 -p 4000:4000 và app trả lời ở cổng 4000 mà không build lại"
+    - "docker exec hello-node ps cho thấy PID 1 là node, và docker stop xong trong vài giây"
+    - "Thêm một thư viện, build lại, thấy npm ci chạy lại; giải thích được vì sao vẫn nhanh nhờ cache mount"
+    - "Trả lời được hai câu ở mục Tự kiểm tra hiểu bài bằng lời của mình"

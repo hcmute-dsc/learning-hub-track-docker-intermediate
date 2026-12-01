@@ -34,4 +34,6 @@ position: 330
 # source: { repo: owner/name, commit: <40 ký tự> }
 # Thứ tự chương = thứ tự trong danh sách này (tên thư mục trong modules/)
 modules:
-  - 01-getting-started
+  - 01-dockerfile-deep
+  - 02-secure-images
+  - 03-compose-dev
