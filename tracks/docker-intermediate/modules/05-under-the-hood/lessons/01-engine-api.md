@@ -90,19 +90,17 @@ Tạo một container để có gì mà xem:
 docker run -d --name api-demo nginx:1.30-alpine
 ```
 
-**macOS, Linux, hoặc terminal WSL trên Windows** (Docker Desktop đã bật WSL integration):
+```powershell os=windows
+docker run --rm --user root -v /var/run/docker.sock:/var/run/docker.sock curlimages/curl:8.17.0 --unix-socket /var/run/docker.sock http://localhost/containers/json
+```
 
-```bash
+```bash os=macos,linux
 curl --unix-socket /var/run/docker.sock http://localhost/containers/json
 ```
 
+Trên Windows, `curl.exe` không nói chuyện được với named pipe của Docker, nên ta chạy curl **trong một container** có gắn socket. Nếu bạn dùng terminal WSL (Docker Desktop đã bật WSL integration), lệnh ở tab Linux cũng chạy được.
+
 Trên macOS mà báo không tìm thấy file thì dùng `--unix-socket "$HOME/.docker/run/docker.sock"`. Trên Linux mà báo `Permission denied` thì thêm `sudo` ở đầu.
-
-**Windows PowerShell:** `curl.exe` không nói chuyện được với named pipe. Cách gọn nhất là chạy curl **trong một container**, gắn socket vào:
-
-```powershell
-docker run --rm --user root -v /var/run/docker.sock:/var/run/docker.sock curlimages/curl:8.17.0 --unix-socket /var/run/docker.sock http://localhost/containers/json
-```
 
 **Đọc hiểu:**
 

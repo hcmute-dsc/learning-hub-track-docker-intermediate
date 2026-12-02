@@ -182,7 +182,14 @@ EXPOSE 8080
 ENTRYPOINT ["/hello"]
 ```
 
-```bash
+```powershell os=windows
+docker build -f Dockerfile.distroless -t hello-go:distroless .
+docker run --rm -d -p 8080:8080 --name hello-go hello-go:distroless
+curl.exe http://localhost:8080
+docker run --rm --entrypoint sh hello-go:distroless
+```
+
+```bash os=macos,linux
 docker build -f Dockerfile.distroless -t hello-go:distroless .
 docker run --rm -d -p 8080:8080 --name hello-go hello-go:distroless
 curl http://localhost:8080

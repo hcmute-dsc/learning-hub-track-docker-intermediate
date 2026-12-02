@@ -103,7 +103,13 @@ Thêm một lý do lịch sử: trên Linux, cổng **dưới 1024** (như 80) c
 
 Bản **unprivileged** (*không có đặc quyền*) do đội nginx làm sẵn mọi thứ đó: chạy bằng user `nginx` (UID 101) từ đầu, nghe cổng 8080.
 
-```bash
+```powershell os=windows
+docker run --rm -d -p 8080:8080 --name web nginxinc/nginx-unprivileged:1.30-alpine
+docker exec web id
+curl.exe http://localhost:8080
+```
+
+```bash os=macos,linux
 docker run --rm -d -p 8080:8080 --name web nginxinc/nginx-unprivileged:1.30-alpine
 docker exec web id
 curl http://localhost:8080

@@ -11,7 +11,17 @@ Ghép cả chương 3 thành một môi trường code hoàn chỉnh cho `hello-
    docker compose up --build --watch
    ```
 
-   Sửa `src/server.js`, `config/greeting.txt`, rồi thêm một thư viện. Mỗi lần, `curl http://localhost:3000` (Windows: `curl.exe`) để thấy thay đổi. Mở Umami ở `http://localhost:3001`.
+   Sửa `src/server.js`, `config/greeting.txt`, rồi thêm một thư viện. Mỗi lần, gọi app để thấy thay đổi:
+
+   ```powershell os=windows
+   curl.exe http://localhost:3000
+   ```
+
+   ```bash os=macos,linux
+   curl http://localhost:3000
+   ```
+
+   Mở Umami ở `http://localhost:3001`.
 5. Ở terminal khác, bật công cụ phụ: `docker compose --profile tools up -d`, mở `http://localhost:8081`, đăng nhập Postgres.
 6. Kiểm tra kết quả gộp: `docker compose config`, rồi `docker compose -f compose.yaml config`, so phần `command` của `web`.
 7. Thêm healthcheck cho `web` (bài "Gỡ lỗi Compose: các ca khó", mục 1). Tự tạo **một** trong hai ca: sai cổng hoặc `HOST: 127.0.0.1`. Gỡ theo thứ tự `ps` → `logs` → `exec` → `curl`, sửa lại, rồi đọc `.State.Health` bằng `docker inspect`.
