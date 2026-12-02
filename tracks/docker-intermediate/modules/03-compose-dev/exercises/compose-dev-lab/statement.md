@@ -2,8 +2,8 @@ Ghép cả chương 3 thành một môi trường code hoàn chỉnh cho `hello-
 
 ## Việc cần làm
 
-1. Trong `docker-intermediate-labs/hello-node`, làm theo bài "Compose Watch" (mục 2): thêm `config/greeting.txt`, sửa `src/server.js` và `COPY --chown` trong `Dockerfile`.
-2. Tạo cấu trúc file như bài "Tách compose.yaml" (mục 1–3): `compose.yaml` chính có `include`, `compose.override.yaml` có `develop.watch`, `analytics/compose.yaml` có Umami, Postgres và `adminer` với `profiles: [tools]`.
+1. Trong `docker-intermediate-labs/hello-node`, làm theo bài "Compose Watch" ([mục 2](../../lessons/01-compose-watch.md#2-chuẩn-bị-app)): thêm `config/greeting.txt`, sửa `src/server.js` và `COPY --chown` trong `Dockerfile`.
+2. Tạo cấu trúc file như bài ["Tách compose.yaml"](../../lessons/02-split-compose.md) (mục 1–3): `compose.yaml` chính có `include`, `compose.override.yaml` có `develop.watch`, `analytics/compose.yaml` có Umami, Postgres và `adminer` với `profiles: [tools]`.
 3. Bí mật: thêm `analytics/.env` vào `.gitignore`. Tạo `analytics/.env.example` cùng tên biến nhưng giá trị mẫu (`POSTGRES_PASSWORD=doi-mat-khau-nay`), để người clone biết cần biến gì.
 4. Chạy và thử cả ba action:
 
@@ -24,7 +24,7 @@ Ghép cả chương 3 thành một môi trường code hoàn chỉnh cho `hello-
    Mở Umami ở `http://localhost:3001`.
 5. Ở terminal khác, bật công cụ phụ: `docker compose --profile tools up -d`, mở `http://localhost:8090`, đăng nhập Postgres.
 6. Kiểm tra kết quả gộp: `docker compose config`, rồi `docker compose -f compose.yaml config`, so phần `command` của `web`.
-7. Thêm healthcheck cho `web` (bài "Gỡ lỗi Compose nâng cao", mục 1). Tự tạo **một** trong hai ca: sai cổng hoặc `HOST: 127.0.0.1`. Gỡ theo thứ tự `ps` → `logs` → `exec` → `curl`, sửa lại, rồi đọc `.State.Health` bằng `docker inspect`.
+7. Thêm healthcheck cho `web` (bài "Gỡ lỗi Compose nâng cao", [mục 1](../../lessons/03-compose-debugging-deep.md#1-healthcheck-kiểm-tra-từ-đâu)). Tự tạo **một** trong hai ca: sai cổng hoặc `HOST: 127.0.0.1`. Gỡ theo thứ tự `ps` → `logs` → `exec` → `curl`, sửa lại, rồi đọc `.State.Health` bằng `docker inspect`.
 8. Viết `hello-node/README.md` ngắn: lệnh chạy lúc code, lệnh chạy như thật (`-f compose.yaml`), lệnh bật công cụ phụ, và cần tạo `analytics/.env` từ file mẫu.
 9. `docker compose --profile tools down`. Commit và push (kiểm tra `git status` không có `analytics/.env`).
 

@@ -13,7 +13,7 @@ terms: [ARG, ENV, build arg, inspect, secret mount]
 
 # ENV và ARG: biến lúc build, biến lúc chạy
 
-Chào mừng bạn tới track nâng cao. Track này coi như bạn đã xong [Docker và Compose cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics): biết `docker build`, `docker run`, multi-stage, `.dockerignore`, Compose, `.env` và healthcheck. Chỗ nào cần nhớ lại, bài sẽ nhắc ngắn và trỏ về bài cũ. Trước khi bắt đầu, mở tab **Cài đặt** để kiểm tra phiên bản Docker.
+Chào mừng bạn tới track nâng cao. Track này coi như bạn đã xong [Docker và Compose cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics): biết `docker build`, `docker run`, multi-stage, `.dockerignore`, Compose, `.env` và healthcheck. Chỗ nào cần nhớ lại, bài sẽ nhắc ngắn và trỏ về bài cũ. Trước khi bắt đầu, mở tab [**Chuẩn bị máy**](../../../docs/setup.md#3-tự-kiểm-tra) để kiểm tra phiên bản Docker.
 
 Bài đầu tiên trả lời một câu hay bị hỏi: Dockerfile có hai loại biến, `ARG` và `ENV`, khác nhau chỗ nào?
 
@@ -54,7 +54,7 @@ CMD ["sh", "-c", "echo \"$GREETING, phiên bản $(cat /version.txt), APP_VERSIO
 - `ARG APP_VERSION=dev`: khai báo đối số build, giá trị mặc định `dev` nếu không truyền.
 - `ENV GREETING="Xin chào"`: biến môi trường, sẽ nằm trong image.
 - `RUN echo "$APP_VERSION" > /version.txt`: lúc build, ghi giá trị `ARG` vào một file. File thì ở lại trong image, biến thì không.
-- `CMD ["sh", "-c", "…"]`: lúc chạy, nhờ shell `sh` in ra lời chào, nội dung file và giá trị `$APP_VERSION` (trong ngoặc vuông để thấy nó rỗng). Bài sau nói kỹ về `CMD`.
+- `CMD ["sh", "-c", "…"]`: lúc chạy, nhờ shell `sh` in ra lời chào, nội dung file và giá trị `$APP_VERSION` (trong ngoặc vuông để thấy nó rỗng). [Bài sau](02-entrypoint-cmd.md) nói kỹ về `CMD`.
 
 Build với một **build arg** (*đối số build*) rồi chạy:
 
@@ -153,7 +153,7 @@ Trong log build có dòng:
 - `--progress=plain` (*tiến trình dạng chữ thường*): in đầy đủ log của từng bước. Thiếu cờ này, Docker thu gọn log nên bạn không thấy dòng `Token dài …`.
 - `--no-cache`: chạy lại mọi bước. Nếu bước `RUN` lấy từ cache (`CACHED`), nó không chạy nên không in gì. Số `#5` và thời gian trên máy bạn có thể khác.
 
-Dòng `# syntax=…` đầu file bài 3 giải thích. Nhớ thêm `token.txt` vào `.gitignore` và `.dockerignore`.
+Dòng `# syntax=…` đầu file [bài 3](03-build-cache-tools.md#3-cache-mount) giải thích. Nhớ thêm `token.txt` vào `.gitignore` và `.dockerignore`.
 
 Còn bí mật **lúc chạy** (mật khẩu database) thì truyền khi chạy, như file `.env` của Compose ở track cơ bản, không đóng vào image.
 
@@ -177,7 +177,7 @@ Còn bí mật **lúc chạy** (mật khẩu database) thì truyền khi chạy,
 | PowerShell in chữ tiếng Việt bị lỗi font | Chỉ là hiển thị; chạy `chcp 65001` hoặc dùng Windows Terminal |
 | `--secret` báo `not found` | Kiểm tra `src=` trỏ đúng file và đang đứng đúng thư mục |
 | Không thấy dòng `Token dài …` | Thêm `--progress=plain`; nếu bước đó hiện `CACHED` thì thêm `--no-cache` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

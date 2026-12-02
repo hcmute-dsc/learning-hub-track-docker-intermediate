@@ -84,7 +84,7 @@ test('greet', () => {
 });
 ```
 
-**Đọc hiểu:** `greet.js` là hàm cần test; `main.js` gắn lời chào vào trang; `node --test` tự tìm file `*.test.js` và chạy. Tạo file lock và `.dockerignore` như chương 1:
+**Đọc hiểu:** `greet.js` là hàm cần test; `main.js` gắn lời chào vào trang; `node --test` tự tìm file `*.test.js` và chạy. Tạo file lock và `.dockerignore` như [chương 1](../../01-dockerfile-deep/lessons/03-build-cache-tools.md#2-chuẩn-bị-app-node):
 
 ```bash
 docker run --rm -v "${PWD}:/app" -w /app node:24-alpine npm install --package-lock-only
@@ -196,7 +196,7 @@ curl http://localhost:8080
 docker run --rm --entrypoint sh hello-go:distroless
 ```
 
-**Đọc hiểu:** tag `nonroot` của distroless chạy bằng user `nonroot` (curl thấy `user: nonroot`). `ENTRYPOINT` **phải** dạng exec: không có shell để chạy dạng shell (chương 1). Lệnh cuối báo `executable file not found`: không có `sh`, kẻ xấu vào được cũng khó làm gì. So sánh kích thước bằng `docker image ls hello-go`.
+**Đọc hiểu:** tag `nonroot` của distroless chạy bằng user `nonroot` (curl thấy `user: nonroot`). `ENTRYPOINT` **phải** dạng exec: không có shell để chạy dạng shell ([chương 1](../../01-dockerfile-deep/lessons/02-entrypoint-cmd.md#3-dạng-exec-và-dạng-shell)). Lệnh cuối báo `executable file not found`: không có `sh`, kẻ xấu vào được cũng khó làm gì. So sánh kích thước bằng `docker image ls hello-go`.
 
 ## 6. Sai lầm thường gặp
 
@@ -217,7 +217,7 @@ docker run --rm --entrypoint sh hello-go:distroless
 | `"/app/dist": not found` | Build Vite lỗi hoặc sai thư mục; xem log bước `npm run build` |
 | Trang trắng | Mở DevTools (F12) → Console; thường do sai đường dẫn `src` trong `index.html` |
 | `port is already allocated` | `docker rm -f hello-vite hello-go` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Dọn dẹp: `docker rm -f hello-vite hello-go`.
 

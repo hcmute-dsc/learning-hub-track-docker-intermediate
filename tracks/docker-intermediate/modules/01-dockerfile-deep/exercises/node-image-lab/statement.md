@@ -1,10 +1,10 @@
-Làm lại app `hello-node` của bài "BuildKit, Buildx, builder và cache mount", rồi kiểm tra từng điều chương 1 đã dạy. Đánh dấu từng mục khi xong.
+Làm lại app `hello-node` của bài ["BuildKit, Buildx, builder và cache mount"](../../lessons/03-build-cache-tools.md), rồi kiểm tra từng điều chương 1 đã dạy. Đánh dấu từng mục khi xong.
 
-Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở chương 2, chương 3 và dự án cuối track.
+Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở [chương 2](../../../02-secure-images/lessons/01-multi-stage-deep.md), [chương 3](../../../03-compose-dev/lessons/01-compose-watch.md) và [dự án cuối track](../../../06-final-project/lessons/01-project-guide.md).
 
 ## Việc cần làm
 
-1. Tạo repo **public** hoặc **private** tên `docker-intermediate-labs` trên GitHub, clone về máy. Tạo thư mục `hello-node` với đủ file như mục 2 và 3 của bài học. Thêm `.gitignore` có dòng `node_modules` và `.env`.
+1. Tạo repo **public** hoặc **private** tên `docker-intermediate-labs` trên GitHub, clone về máy. Tạo thư mục `hello-node` với đủ file như [mục 2](../../lessons/03-build-cache-tools.md#2-chuẩn-bị-app-node) và [3](../../lessons/03-build-cache-tools.md#3-cache-mount) của bài học. Thêm `.gitignore` có dòng `node_modules` và `.env`.
 2. Build và chạy:
 
    ```powershell os=windows
@@ -39,7 +39,7 @@ Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở 
    ```
 
    `ps` (*process status*, trạng thái tiến trình) liệt kê các tiến trình đang chạy trong container. Dòng có `PID` bằng `1` phải là `node src/server.js`. `docker stop` xong trong 1–2 giây nhờ dạng exec và dòng `process.on('SIGTERM', …)`.
-6. Thêm thư viện `dayjs` (lệnh ở mục 3 bài học), build lại với `APP_VERSION=1.0.1`. Trong log build, tìm bước `npm ci`: nó chạy lại, không có chữ `CACHED`.
+6. Thêm thư viện `dayjs` (lệnh ở [mục 3 bài học](../../lessons/03-build-cache-tools.md#3-cache-mount)), build lại với `APP_VERSION=1.0.1`. Trong log build, tìm bước `npm ci`: nó chạy lại, không có chữ `CACHED`.
 7. Dọn dẹp: `docker rm -f hello-node hello-node-4000`. Commit và push thư mục `hello-node`.
 
 ## Tự kiểm tra hiểu bài

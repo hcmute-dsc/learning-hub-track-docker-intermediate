@@ -32,18 +32,18 @@
 ## Image dùng trong track
 
 - [node](https://hub.docker.com/_/node), [nginx](https://hub.docker.com/_/nginx), [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged), [alpine](https://hub.docker.com/_/alpine), [golang](https://hub.docker.com/_/golang), [postgres](https://hub.docker.com/_/postgres), [adminer](https://hub.docker.com/_/adminer), [aquasec/trivy](https://hub.docker.com/r/aquasec/trivy).
-- [Vite: Getting started](https://vite.dev/guide/): công cụ build front-end ở chương 2.
+- [Vite: Getting started](https://vite.dev/guide/): công cụ build front-end ở [chương 2](../modules/02-secure-images/lessons/01-multi-stage-deep.md).
 
 ## Chương 4–6: phát hành và phân phối image, bên trong Docker, dự án cuối khóa
 
-- [Multi-platform builds](https://docs.docker.com/build/building/multi-platform/): build một image cho nhiều CPU, giả lập và cross-compile (chương 4).
+- [Multi-platform builds](https://docs.docker.com/build/building/multi-platform/): build một image cho nhiều CPU, giả lập và cross-compile ([chương 4](../modules/04-release-images/lessons/02-multi-platform.md)).
 - [Build drivers](https://docs.docker.com/build/builders/drivers/) và [containerd image store](https://docs.docker.com/desktop/features/containerd/): chuẩn bị builder build được nhiều nền tảng (chương 4).
 - [docker buildx imagetools](https://docs.docker.com/reference/cli/docker/buildx/imagetools/): đọc và chép image index trên registry (chương 4).
 - [Docker Hub: personal access tokens](https://docs.docker.com/security/access-tokens/), [Usage and limits](https://docs.docker.com/docker-hub/usage/) và [Trusted content](https://docs.docker.com/docker-hub/image-library/trusted-content/): token, rate limit, Official Image và Verified Publisher (chương 4).
-- [Docker Engine API](https://docs.docker.com/reference/api/engine/) và [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/): API của daemon và vì sao phải giữ socket cẩn thận (chương 5).
-- [Swarm mode overview](https://docs.docker.com/engine/swarm/) và [Kubernetes: Overview](https://kubernetes.io/docs/concepts/overview/): orchestration, đọc thêm sau chương 5.
+- [Docker Engine API](https://docs.docker.com/reference/api/engine/) và [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/): API của daemon và vì sao phải giữ socket cẩn thận ([chương 5](../modules/05-under-the-hood/lessons/01-engine-api.md)).
+- [Swarm mode overview](https://docs.docker.com/engine/swarm/) và [Kubernetes: Overview](https://kubernetes.io/docs/concepts/overview/): orchestration, đọc thêm sau [chương 5](../modules/05-under-the-hood/lessons/02-orchestration.md).
 - [dockersamples/example-voting-app](https://github.com/dockersamples/example-voting-app): ứng dụng mẫu năm service của Docker, có sẵn file cho Compose, Swarm và Kubernetes (chương 5).
-- [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) và [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged): dùng trong dự án cuối khóa (chương 6).
+- [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) và [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged): dùng trong dự án cuối khóa ([chương 6](../modules/06-final-project/lessons/01-project-guide.md)).
 
 ## Học tiếp
 

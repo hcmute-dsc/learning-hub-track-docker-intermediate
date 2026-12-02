@@ -2,9 +2,9 @@
 
 ## Việc cần làm
 
-1. Trong repo `docker-intermediate-labs`, tạo `hello-vite` theo bài "Multi-stage cho ứng dụng thực tế" (mục 2 và 3).
+1. Trong repo `docker-intermediate-labs`, tạo `hello-vite` theo bài ["Multi-stage cho ứng dụng thực tế"](../../lessons/01-multi-stage-deep.md) ([mục 2](../../lessons/01-multi-stage-deep.md#2-chuẩn-bị-app) và [3](../../lessons/01-multi-stage-deep.md#3-dockerfile-bốn-stage)).
 2. Chạy test bằng `docker build --target test -t hello-vite:test .`. Làm test sai một lần (sửa chữ trong `greet.js`), thấy build thất bại, rồi sửa lại.
-3. Đổi stage cuối sang `nginxinc/nginx-unprivileged:1.30-alpine` như bài "Chạy container không cần quyền root" (mục 4). Build và chạy:
+3. Đổi stage cuối sang `nginxinc/nginx-unprivileged:1.30-alpine` như bài "Chạy container không cần quyền root" ([mục 4](../../lessons/02-non-root-deep.md#4-web-server-không-cần-root)). Build và chạy:
 
    ```bash
    docker build -t hello-vite:secure .
@@ -15,7 +15,7 @@
    Mở `http://localhost:8080`.
 4. Quét `hello-vite:secure` bằng Trivy (mức `HIGH,CRITICAL`, gắn socket Docker vì image chỉ ở máy bạn).
 5. Quét `hello-go:single` và `hello-go:multi` (cần thư mục `hello-go` của track cơ bản; chưa có thì chép `main.go`, `go.mod` và hai Dockerfile từ bài multi-stage của track đó).
-6. Thử một cách sửa ở mục 5 của bài "Quét lỗ hổng image", quét lại.
+6. Thử một cách sửa ở [mục 5 của bài "Quét lỗ hổng image"](../../lessons/03-image-scanning.md#5-sửa-và-quét-lại), quét lại.
 7. Tạo `hello-vite/SECURITY.md` ghi bảng kết quả, ví dụ:
 
    ```text
@@ -52,7 +52,7 @@ Trả lời được hai câu này bằng lời của bạn là đạt:
 
 - Trang không mở: chạy với `-p 8080:8080` (bản unprivileged nghe 8080).
 - Trivy báo không tìm thấy image: thiếu `-v /var/run/docker.sock:/var/run/docker.sock`.
-- `npm ci` lỗi: tạo lại `package-lock.json` bằng lệnh ở mục 2 của bài học.
+- `npm ci` lỗi: tạo lại `package-lock.json` bằng lệnh ở [mục 2 của bài học](../../lessons/01-multi-stage-deep.md#2-chuẩn-bị-app).
 - Vẫn kẹt: nhắn mentor, công khai hay **nhắn riêng** đều được.
 
 </details>

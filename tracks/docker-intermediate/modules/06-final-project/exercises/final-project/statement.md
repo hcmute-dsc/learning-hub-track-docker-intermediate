@@ -1,8 +1,8 @@
-Nâng cấp repo dự án cuối của track **Docker cơ bản** (trang web + Umami + Postgres) bằng những gì đã học ở track này, rồi nộp qua pull request. Làm theo bài "Hướng dẫn dự án cuối khóa".
+Nâng cấp repo dự án cuối của track **Docker cơ bản** (trang web + Umami + Postgres) bằng những gì đã học ở track này, rồi nộp qua pull request. Làm theo bài ["Hướng dẫn dự án cuối khóa"](../../lessons/01-project-guide.md).
 
 ## Yêu cầu
 
-Đủ mọi dòng trong bảng ở mục 1 của bài "Hướng dẫn dự án cuối khóa":
+Đủ mọi dòng trong bảng ở [mục 1 của bài "Hướng dẫn dự án cuối khóa"](../../lessons/01-project-guide.md#1-trước-và-sau):
 
 - **Lúc code:** `develop.watch` cho `web` (`sync` thư mục trang) và `hello` (`rebuild`); `docker compose up --watch` chạy được.
 - **Tách file:** `umami` và `db` nằm trong file riêng, gọi bằng `include`; ít nhất một service (ví dụ `adminer`) nằm trong `profiles`, không chạy mặc định.
@@ -15,7 +15,7 @@ Nâng cấp repo dự án cuối của track **Docker cơ bản** (trang web + U
 
 ## Nộp bài
 
-1. Làm trên nhánh `advanced`, commit sau mỗi bước ở mục 3 của bài hướng dẫn, mở pull request vào `main` của repo bạn.
+1. Làm trên nhánh `advanced`, commit sau mỗi bước ở [mục 3 của bài hướng dẫn](../../lessons/01-project-guide.md#3-các-bước-gợi-ý), mở pull request vào `main` của repo bạn.
 2. Nhờ một bạn cùng track review (như bài tập "Review dự án của bạn khác" ở track cơ bản), và trả lời các góp ý.
 3. Dán **link pull request** vào ô nộp bài.
 

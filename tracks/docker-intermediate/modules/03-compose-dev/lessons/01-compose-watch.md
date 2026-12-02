@@ -37,7 +37,7 @@ Ví von **sửa nhà khi đang ở**: thay bóng đèn (`sync`) thì cứ thay; 
 
 ## 2. Chuẩn bị app
 
-Dùng `hello-node` của chương 1. Thêm file `config/greeting.txt` với một dòng `Xin chào`, và sửa `src/server.js` để đọc file đó **một lần lúc khởi động**:
+Dùng `hello-node` của [chương 1](../../01-dockerfile-deep/lessons/03-build-cache-tools.md#2-chuẩn-bị-app-node). Thêm file `config/greeting.txt` với một dòng `Xin chào`, và sửa `src/server.js` để đọc file đó **một lần lúc khởi động**:
 
 ```js
 const fs = require('node:fs');
@@ -63,7 +63,7 @@ COPY --chown=node:node src ./src
 COPY --chown=node:node config ./config
 ```
 
-**Đọc hiểu:** `sync` chép file **bằng user của container** (`node`). Thư mục thuộc root thì chép không được. Đây đúng là bẫy quyền file của chương 2, và tài liệu Docker cũng dặn dùng `COPY --chown`.
+**Đọc hiểu:** `sync` chép file **bằng user của container** (`node`). Thư mục thuộc root thì chép không được. Đây đúng là bẫy quyền file của [chương 2](../../02-secure-images/lessons/02-non-root-deep.md#3-bẫy-quyền-file), và tài liệu Docker cũng dặn dùng `COPY --chown`.
 
 ## 3. Viết khối develop.watch
 
@@ -116,7 +116,7 @@ curl http://localhost:3000
 | --- | --- | --- |
 | Chữ `từ Node!` trong `src/server.js` thành `từ Watch!` | `Syncing … after changes were detected`, rồi Node báo restart | thấy `từ Watch!` sau 1–2 giây |
 | `config/greeting.txt` thành `Hello` | sync rồi container khởi động lại | thấy `Hello từ Watch!` |
-| Thêm thư viện (lệnh `npm install --package-lock-only dayjs` của chương 1) | `Rebuilding service(s) …` | app chạy lại với image mới |
+| Thêm thư viện (lệnh `npm install --package-lock-only dayjs` của [chương 1](../../01-dockerfile-deep/lessons/03-build-cache-tools.md#3-cache-mount)) | `Rebuilding service(s) …` | app chạy lại với image mới |
 
 Dừng bằng `Ctrl+C`, rồi `docker compose down`. Chỉ muốn xem log Watch, không xem log app: `docker compose watch`.
 
@@ -145,17 +145,17 @@ flowchart LR
 
 ## 7. Ngoài thực tế
 
-Nhóm thường commit sẵn khối `develop.watch` để thành viên mới chỉ cần `git clone` rồi `docker compose up --watch`, không phải cài Node đúng phiên bản trên máy. Bài sau tách phần chỉ dùng lúc code ra file riêng, để `compose.yaml` chính gọn gàng.
+Nhóm thường commit sẵn khối `develop.watch` để thành viên mới chỉ cần `git clone` rồi `docker compose up --watch`, không phải cài Node đúng phiên bản trên máy. [Bài sau](02-split-compose.md) tách phần chỉ dùng lúc code ra file riêng, để `compose.yaml` chính gọn gàng.
 
 ## 8. Khi bị lỗi
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `unknown flag: --watch` | Compose quá cũ; cần 2.23 trở lên (tab **Cài đặt**) |
+| `unknown flag: --watch` | Compose quá cũ; cần 2.23 trở lên (tab [**Chuẩn bị máy**](../../../docs/setup.md#2-cài-hoặc-cập-nhật-docker)) |
 | Sync báo `permission denied` | Thiếu `--chown=node:node` khi `COPY` |
 | Sửa file mà không có gì xảy ra | `path` sai (tính từ thư mục `compose.yaml`), hoặc chưa chạy với `--watch` |
 | `ENOENT … config/greeting.txt` | Quên tạo file hoặc quên `COPY … config ./config` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

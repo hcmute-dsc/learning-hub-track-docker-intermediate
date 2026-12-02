@@ -1,4 +1,4 @@
-Làm các bước dưới đây **một lần**, trước bài học đầu tiên. Nếu đã cài Docker cho track [Docker và Compose cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics), bạn chỉ cần kiểm tra phiên bản ở mục 3, mất khoảng 10 phút.
+Làm các bước dưới đây **một lần**, trước bài học đầu tiên. Nếu đã cài Docker cho track [Docker và Compose cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics), bạn chỉ cần kiểm tra phiên bản ở [mục 3](#3-tự-kiểm-tra), mất khoảng 10 phút.
 
 Track này coi như bạn đã xong track cơ bản: biết `docker build`, `docker run`, Dockerfile, multi-stage, `.dockerignore`, Compose, `.env` và healthcheck.
 
@@ -38,18 +38,18 @@ git config --global user.email "email-github-cua-ban@example.com"
 
 ## 2. Cài hoặc cập nhật Docker
 
-**Máy cần:** RAM 8 GB trở lên, ổ đĩa trống ít nhất 15 GB (track dùng thêm image Node, Trivy và cơ sở dữ liệu lỗ hổng). Chương 3 chạy app, Umami và Postgres cùng lúc, cần khoảng 2 GB RAM trống.
+**Máy cần:** RAM 8 GB trở lên, ổ đĩa trống ít nhất 15 GB (track dùng thêm image Node, Trivy và cơ sở dữ liệu lỗ hổng). [Chương 3](../modules/03-compose-dev/lessons/01-compose-watch.md) chạy app, Umami và Postgres cùng lúc, cần khoảng 2 GB RAM trống.
 
-- **Windows, macOS:** dùng [Docker Desktop](https://docs.docker.com/desktop/) **bản mới** (đã cài thì mở Docker Desktop → **Check for updates**). Cách cài từ đầu (WSL2, chip Apple) xem tab **Cài đặt** của track cơ bản.
-- **Linux:** [Docker Engine](https://docs.docker.com/engine/install/) bản mới cùng gói `docker-buildx-plugin` và `docker-compose-plugin`. Lệnh `docker init` và Docker Scout (chương 1, chương 2) chỉ có trong Docker Desktop; các mục đó có ghi chú cách bỏ qua.
+- **Windows, macOS:** dùng [Docker Desktop](https://docs.docker.com/desktop/) **bản mới** (đã cài thì mở Docker Desktop → **Check for updates**). Cách cài từ đầu (WSL2, chip Apple) xem tab **Chuẩn bị máy** của [track cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics).
+- **Linux:** [Docker Engine](https://docs.docker.com/engine/install/) bản mới cùng gói `docker-buildx-plugin` và `docker-compose-plugin`. Lệnh `docker init` và Docker Scout ([chương 1](../modules/01-dockerfile-deep/lessons/03-build-cache-tools.md#4-docker-init-đọc-đừng-chép-mù), [chương 2](../modules/02-secure-images/lessons/03-image-scanning.md#6-tùy-chọn-tài-khoản-docker-scout)) chỉ có trong Docker Desktop; các mục đó có ghi chú cách bỏ qua.
 
 Track cần:
 
 | Thành phần | Tối thiểu | Vì sao |
 | --- | --- | --- |
-| Docker Compose | **2.23** | Compose Watch (`develop.watch`, `up --watch`) ở chương 3, kể cả `action: sync+restart` (có từ 2.23.0); `include` cần 2.20 |
+| Docker Compose | **2.23** | Compose Watch (`develop.watch`, `up --watch`) ở [chương 3](../modules/03-compose-dev/lessons/01-compose-watch.md), kể cả `action: sync+restart` (có từ 2.23.0); `include` cần 2.20 |
 | Docker Engine | 25 | `start_interval` của healthcheck ở chương 3 |
-| Buildx | có sẵn trong Docker Desktop | `RUN --mount`, `--target`, builder ở chương 1–2 |
+| Buildx | có sẵn trong Docker Desktop | `RUN --mount`, `--target`, builder ở [chương 1](../modules/01-dockerfile-deep/lessons/03-build-cache-tools.md)–[2](../modules/02-secure-images/lessons/01-multi-stage-deep.md) |
 
 ## 3. Tự kiểm tra
 
@@ -71,13 +71,13 @@ Kết quả mong đợi:
 
 ## 4. Tài khoản (tùy chọn)
 
-Phần đánh dấu **[Tùy chọn: tài khoản]** trong bài cần thêm tài khoản Docker (miễn phí, [đăng ký](https://app.docker.com/signup)), ví dụ Docker Scout ở chương 2. Không có tài khoản vẫn hoàn thành được track.
+Phần đánh dấu **[Tùy chọn: tài khoản]** trong bài cần thêm tài khoản Docker (miễn phí, [đăng ký](https://app.docker.com/signup)), ví dụ Docker Scout ở [chương 2](../modules/02-secure-images/lessons/03-image-scanning.md#6-tùy-chọn-tài-khoản-docker-scout). Không có tài khoản vẫn hoàn thành được track.
 
-Phần đánh dấu **[Tùy chọn: máy mạnh]** cần nhiều RAM hoặc CPU. Máy yếu thì đọc và làm phần nhẹ hơn mà bài gợi ý, hoặc dùng GitHub Codespaces như ghi ở tab **Cài đặt** của track cơ bản.
+Phần đánh dấu **[Tùy chọn: máy mạnh]** cần nhiều RAM hoặc CPU. Máy yếu thì đọc và làm phần nhẹ hơn mà bài gợi ý, hoặc dùng GitHub Codespaces như ghi ở tab **Chuẩn bị máy** của [track cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics).
 
-**GHCR (chương 4 và dự án cuối).** Dùng lại Personal Access Token (classic) quyền `write:packages` như chương 7 của track cơ bản, đăng nhập bằng `docker login ghcr.io`. Không dán token vào bài nộp hay Discord.
+**GHCR ([chương 4](../modules/04-release-images/lessons/01-digest-and-pinning.md) và [dự án cuối](../modules/06-final-project/lessons/01-project-guide.md)).** Dùng lại Personal Access Token (classic) quyền `write:packages` như chương 7 của track cơ bản, đăng nhập bằng `docker login ghcr.io`. Không dán token vào bài nộp hay Discord.
 
-**Build nhiều nền tảng trên Linux (chương 4).** Docker Desktop có sẵn giả lập QEMU. Docker Engine trên Linux cần cài một lần:
+**Build nhiều nền tảng trên Linux ([chương 4](../modules/04-release-images/lessons/02-multi-platform.md)).** Docker Desktop có sẵn giả lập QEMU. Docker Engine trên Linux cần cài một lần:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all

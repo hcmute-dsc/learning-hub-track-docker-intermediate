@@ -15,7 +15,7 @@ terms: [platform, emulation, cross-compile, BUILDPLATFORM, TARGETARCH, driver]
 
 # Một image cho nhiều loại CPU
 
-Ở track cơ bản, người dùng Mac chip Apple phải thêm `--platform linux/amd64` để máy Windows chạy được image. Bài này làm như image `nginx` chính thức: **một tag, chạy đúng trên mọi máy**, nhờ image index ở bài trước.
+Ở track cơ bản, người dùng Mac chip Apple phải thêm `--platform linux/amd64` để máy Windows chạy được image. Bài này làm như image `nginx` chính thức: **một tag, chạy đúng trên mọi máy**, nhờ image index ở [bài trước](01-digest-and-pinning.md#2-một-tag-nhiều-image-image-index).
 
 ## 1. Platform là gì
 
@@ -35,13 +35,13 @@ File chương trình build cho amd64 **không chạy được** trên CPU arm64 
 | Ý tưởng | Máy amd64 **giả làm** máy arm64, chạy từng lệnh `RUN` trong vai arm64 | Trình biên dịch chạy **nguyên bản** trên máy bạn, nhưng xuất ra file cho arm64 |
 | Công cụ | QEMU, có sẵn trong Docker Desktop | Tùy ngôn ngữ: Go, Rust, .NET hỗ trợ tốt |
 | Tốc độ | Chậm, có thể chậm hơn vài chục lần | Gần như build thường |
-| Sửa Dockerfile | Không cần | Cần thêm vài dòng (mục 5) |
+| Sửa Dockerfile | Không cần | Cần thêm vài dòng ([mục 5](#5-cross-compile-với-buildplatform-và-targetarch)) |
 
 **Emulation** (*giả lập*) giống nhờ một người phiên dịch đọc từng câu: chạy được mọi thứ, nhưng chậm. **Cross-compile** (*biên dịch chéo*) giống viết thẳng bằng tiếng của người nhận: nhanh, nhưng người viết phải biết ngôn ngữ đó.
 
 ## 3. Chuẩn bị builder
 
-Nhắc lại từ chương 1 (`dockerfile-deep`, bài "BuildKit, Buildx, builder và cache mount"): **Buildx** là lệnh `docker buildx`, **BuildKit** là bộ máy build, **builder** là một BuildKit đang chạy. Builder mặc định dùng **driver** (*trình điều khiển*, cách builder được chạy) tên `docker`. Driver này chỉ build được nhiều nền tảng khi Docker lưu image bằng **containerd image store**. Kiểm tra:
+Nhắc lại từ chương 1 (`dockerfile-deep`, bài ["BuildKit, Buildx, builder và cache mount"](../../01-dockerfile-deep/lessons/03-build-cache-tools.md#1-ba-cái-tên)): **Buildx** là lệnh `docker buildx`, **BuildKit** là bộ máy build, **builder** là một BuildKit đang chạy. Builder mặc định dùng **driver** (*trình điều khiển*, cách builder được chạy) tên `docker`. Driver này chỉ build được nhiều nền tảng khi Docker lưu image bằng **containerd image store**. Kiểm tra:
 
 ```bash
 docker info -f "{{ .DriverStatus }}"
@@ -76,7 +76,7 @@ docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/ten-ban/hello-
 - `--push`: build xong thì push thẳng lên registry, kèm một image index trỏ tới cả hai. Với driver `docker-container`, image **không** nằm trong `docker image ls` trên máy: nó chỉ ở registry.
 - `ten-ban` là tên GitHub của bạn, viết thường.
 
-Kiểm tra bằng lệnh của bài trước:
+Kiểm tra bằng lệnh của [bài trước](01-digest-and-pinning.md#2-một-tag-nhiều-image-image-index):
 
 ```bash
 docker buildx imagetools inspect ghcr.io/ten-ban/hello-go:1.0.0
@@ -84,7 +84,7 @@ docker buildx imagetools inspect ghcr.io/ten-ban/hello-go:1.0.0
 
 Bạn phải thấy hai khối `Platform: linux/amd64` và `Platform: linux/arm64` (cùng vài khối `unknown/unknown`).
 
-**[Tùy chọn: máy mạnh]** Lệnh trên dùng Dockerfile cũ, nên phần arm64 (bước `go build`) chạy qua giả lập. Trên laptop yếu, bước này có thể mất vài phút và làm máy nóng. Máy yếu thì chỉ đọc mục này, rồi làm mục 5: nhanh hơn nhiều.
+**[Tùy chọn: máy mạnh]** Lệnh trên dùng Dockerfile cũ, nên phần arm64 (bước `go build`) chạy qua giả lập. Trên laptop yếu, bước này có thể mất vài phút và làm máy nóng. Máy yếu thì chỉ đọc mục này, rồi làm [mục 5](#5-cross-compile-với-buildplatform-và-targetarch): nhanh hơn nhiều.
 
 ## 5. Cross-compile với BUILDPLATFORM và TARGETARCH
 
@@ -120,7 +120,7 @@ CMD ["hello"]
 **Đọc hiểu:**
 
 - `FROM --platform=$BUILDPLATFORM …`: stage `build` dùng image Go **của máy bạn**, nên `go build` chạy nguyên bản, không giả lập. `BUILDPLATFORM` dùng được ngay trong `FROM`, không cần khai báo.
-- `ARG TARGETOS` và `ARG TARGETARCH`: **phải** khai báo trong stage thì mới đọc được giá trị (như `ARG` ở chương 1).
+- `ARG TARGETOS` và `ARG TARGETARCH`: **phải** khai báo trong stage thì mới đọc được giá trị (như `ARG` ở [chương 1](../../01-dockerfile-deep/lessons/01-env-arg.md)).
 - `GOOS=$TARGETOS GOARCH=$TARGETARCH go build`: bảo trình biên dịch Go xuất file cho hệ điều hành và CPU đích. Đây là cross-compile.
 - Stage 2 không có `--platform`, nên nó lấy nền tảng đích. Lệnh `RUN adduser` vẫn chạy qua giả lập, nhưng chỉ mất một hai giây.
 
@@ -136,7 +136,7 @@ Lần này nhanh hơn rõ rệt. Thử chạy bản arm64 trên máy amd64 (Dock
 docker run --rm --platform linux/arm64 --entrypoint uname ghcr.io/ten-ban/hello-go:1.0.1 -m
 ```
 
-**Đọc hiểu:** `--platform linux/arm64` kéo đúng bản arm64; `--entrypoint uname` thay lệnh khởi động (chương 1) bằng `uname -m`, in kiến trúc CPU. Kết quả: `aarch64` (tên khác của arm64); với `linux/amd64` thì in `x86_64`.
+**Đọc hiểu:** `--platform linux/arm64` kéo đúng bản arm64; `--entrypoint uname` thay lệnh khởi động ([chương 1](../../01-dockerfile-deep/lessons/02-entrypoint-cmd.md)) bằng `uname -m`, in kiến trúc CPU. Kết quả: `aarch64` (tên khác của arm64); với `linux/amd64` thì in `x86_64`.
 
 ```mermaid
 flowchart LR
@@ -165,11 +165,11 @@ Nhóm hiếm khi build nhiều nền tảng trên laptop: CI (ví dụ GitHub Ac
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `Multi-platform build is not supported for the docker driver` | Bật containerd image store, hoặc tạo builder `docker-container` (mục 3) |
+| `Multi-platform build is not supported for the docker driver` | Bật containerd image store, hoặc tạo builder `docker-container` ([mục 3](#3-chuẩn-bị-builder)) |
 | `exec format error` khi chạy | Image không có bản cho CPU này: xem `imagetools inspect`, build thêm nền tảng đó |
 | `denied` khi push | Chưa `docker login ghcr.io`, hoặc PAT thiếu `write:packages` (track cơ bản, chương 7) |
-| Build arm64 treo rất lâu | Đang giả lập; chuyển sang cross-compile (mục 5) |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). **Che token** trước khi gửi |
+| Build arm64 treo rất lâu | Đang giả lập; chuyển sang cross-compile ([mục 5](#5-cross-compile-với-buildplatform-và-targetarch)) |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)). **Che token** trước khi gửi |
 
 Nguồn: [Docker docs: Multi-platform builds](https://docs.docker.com/build/building/multi-platform/), [Build drivers](https://docs.docker.com/build/builders/drivers/), [containerd image store](https://docs.docker.com/desktop/features/containerd/).
 

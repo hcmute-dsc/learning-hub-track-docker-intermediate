@@ -41,7 +41,7 @@ Chuẩn bị: thêm healthcheck vào service `web` trong `hello-node/compose.yam
       start_interval: 2s
 ```
 
-**Đọc hiểu:** `wget --spider` (*nhện*: chỉ "bò" tới kiểm tra, không tải về) gọi `/health`; trả lời được thì thành công. Image `node:24-alpine` có sẵn `wget`. Ý nghĩa từng số ở mục 4.
+**Đọc hiểu:** `wget --spider` (*nhện*: chỉ "bò" tới kiểm tra, không tải về) gọi `/health`; trả lời được thì thành công. Image `node:24-alpine` có sẵn `wget`. Ý nghĩa từng số ở [mục 4](#4-chỉnh-thông-số-healthcheck).
 
 Để nhanh, bài này chỉ chạy `web`: `docker compose up -d --build web`.
 
@@ -150,7 +150,7 @@ Khi có sự cố, người trực theo đúng thứ tự: `ps` (trạng thái) 
 | `docker inspect` báo `requires at least 1 argument` | Container chưa chạy; `docker compose up -d web` trước |
 | PowerShell báo lỗi ở `{{json …}}` | Giữ cả chuỗi trong **nháy đơn** như mẫu |
 | `start_interval` báo không hỗ trợ | Docker Engine cũ; xóa dòng đó hoặc cập nhật Docker |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Dọn dẹp: trả `compose.yaml` về bản đúng (cổng `3000:3000`, không có `HOST`, healthcheck dùng `wget`), rồi `docker compose down`.
 

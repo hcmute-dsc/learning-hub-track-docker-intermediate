@@ -84,7 +84,7 @@ docker compose ps
 
 **Đọc hiểu:** `--scale web=3` chạy 3 container cho service `web`, tên `…-web-1`, `…-web-2`, `…-web-3`. Service này **không** có `ports:`, vì ba container không thể cùng chiếm một cổng trên máy. Đây là giới hạn của một máy; orchestrator giải quyết bằng một bộ cân bằng tải đứng trước các replica. Dọn: `docker compose down`.
 
-Ứng dụng mẫu bạn đọc ở bài tập tiếp theo (`example-voting-app`) có sẵn cả file cho Swarm (`docker-stack.yml`, mỗi service có `deploy: replicas:`) và thư mục `k8s-specifications/` cho Kubernetes. Mở ra xem để thấy cùng một ứng dụng được mô tả bằng ba cách.
+Ứng dụng mẫu bạn đọc ở [bài tập tiếp theo](../exercises/voting-app-reading/statement.md) (`example-voting-app`) có sẵn cả file cho Swarm (`docker-stack.yml`, mỗi service có `deploy: replicas:`) và thư mục `k8s-specifications/` cho Kubernetes. Mở ra xem để thấy cùng một ứng dụng được mô tả bằng ba cách.
 
 **[Tùy chọn: máy mạnh]** Docker Desktop có sẵn một cluster Kubernetes một node (Settings → **Kubernetes** → **Enable Kubernetes**). Nó tốn thêm vài GB RAM; track này không cần bật.
 
@@ -98,15 +98,15 @@ docker compose ps
 
 ## 6. Ngoài thực tế
 
-Ở công ty, lập trình viên thường viết code, Dockerfile và test bằng Compose trên máy mình. CI build image, gắn tag và digest (chương 4), rồi cập nhật file cấu hình trên Kubernetes. Phần vận hành cluster thường do một nhóm riêng (DevOps, platform) lo. Vì vậy với bạn lúc này, viết image tốt và hiểu desired state quan trọng hơn thuộc lệnh `kubectl`.
+Ở công ty, lập trình viên thường viết code, Dockerfile và test bằng Compose trên máy mình. CI build image, gắn tag và digest ([chương 4](../../04-release-images/lessons/01-digest-and-pinning.md)), rồi cập nhật file cấu hình trên Kubernetes. Phần vận hành cluster thường do một nhóm riêng (DevOps, platform) lo. Vì vậy với bạn lúc này, viết image tốt và hiểu desired state quan trọng hơn thuộc lệnh `kubectl`.
 
 ## 7. Khi bị lỗi
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `--scale` báo `port is already allocated` | Service có `ports:` cố định; bỏ `ports:` khi scale, như mục 4 |
+| `--scale` báo `port is already allocated` | Service có `ports:` cố định; bỏ `ports:` khi scale, như [mục 4](#4-nhìn-thử-scale-trên-một-máy) |
 | Bật Kubernetes trong Docker Desktop rồi máy rất chậm | Tắt lại; track này không cần |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Nguồn: [Docker docs: Swarm mode overview](https://docs.docker.com/engine/swarm/), [Kubernetes trong Docker Desktop](https://docs.docker.com/desktop/features/kubernetes/), [Kubernetes: Overview](https://kubernetes.io/docs/concepts/overview/).
 
