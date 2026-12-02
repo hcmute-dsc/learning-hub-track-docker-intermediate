@@ -2,7 +2,7 @@
 uid: 01a23170-108d-7f4c-bd01-40cd43157774
 slug: compose-watch
 title: "Compose Watch: sửa code, container tự cập nhật"
-estimatedMinutes: 25
+estimatedMinutes: 30
 objectives:
   - "Giải thích vì sao up --build sau mỗi lần sửa là chậm, và bind mount có giới hạn gì"
   - "Viết khối develop.watch với sync, rebuild, sync+restart và chạy docker compose up --watch"
@@ -23,7 +23,7 @@ terms: [Compose Watch, sync, rebuild, sync+restart, hot reload]
 | --- | --- | --- |
 | `docker compose up --build` mỗi lần sửa | chậm: build lại image, tạo lại container | phải nhớ gõ lệnh |
 | Bind mount thư mục code | nhanh | trên Windows/macOS, app trong container thường **không nhận được sự kiện "file đổi"**; `node_modules` trên máy đè lên bản trong container; dễ lỗi quyền file |
-| **Compose Watch** | nhanh | cần Compose 2.22 trở lên; chỉ dùng lúc code |
+| **Compose Watch** | nhanh | cần Compose 2.23 trở lên; chỉ dùng lúc code |
 
 **Compose Watch** (*watch* = theo dõi) theo dõi các thư mục bạn chỉ định. Có file đổi thì Compose làm một trong ba **action** (*hành động*):
 
@@ -151,7 +151,7 @@ Nhóm thường commit sẵn khối `develop.watch` để thành viên mới ch�
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `unknown flag: --watch` | Compose quá cũ; cần 2.22 trở lên (tab **Cài đặt**) |
+| `unknown flag: --watch` | Compose quá cũ; cần 2.23 trở lên (tab **Cài đặt**) |
 | Sync báo `permission denied` | Thiếu `--chown=node:node` khi `COPY` |
 | Sửa file mà không có gì xảy ra | `path` sai (tính từ thư mục `compose.yaml`), hoặc chưa chạy với `--watch` |
 | `ENOENT … config/greeting.txt` | Quên tạo file hoặc quên `COPY … config ./config` |

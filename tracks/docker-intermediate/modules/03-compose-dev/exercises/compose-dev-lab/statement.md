@@ -22,7 +22,7 @@ Ghép cả chương 3 thành một môi trường code hoàn chỉnh cho `hello-
    ```
 
    Mở Umami ở `http://localhost:3001`.
-5. Ở terminal khác, bật công cụ phụ: `docker compose --profile tools up -d`, mở `http://localhost:8081`, đăng nhập Postgres.
+5. Ở terminal khác, bật công cụ phụ: `docker compose --profile tools up -d`, mở `http://localhost:8090`, đăng nhập Postgres.
 6. Kiểm tra kết quả gộp: `docker compose config`, rồi `docker compose -f compose.yaml config`, so phần `command` của `web`.
 7. Thêm healthcheck cho `web` (bài "Gỡ lỗi Compose nâng cao", mục 1). Tự tạo **một** trong hai ca: sai cổng hoặc `HOST: 127.0.0.1`. Gỡ theo thứ tự `ps` → `logs` → `exec` → `curl`, sửa lại, rồi đọc `.State.Health` bằng `docker inspect`.
 8. Viết `hello-node/README.md` ngắn: lệnh chạy lúc code, lệnh chạy như thật (`-f compose.yaml`), lệnh bật công cụ phụ, và cần tạo `analytics/.env` từ file mẫu.
@@ -50,7 +50,7 @@ Trả lời được ba câu này bằng lời của bạn là đạt:
 <details>
 <summary>Gợi ý nếu bị lỗi</summary>
 
-- `unknown flag: --watch`: cập nhật Docker Desktop (Compose 2.22 trở lên).
+- `unknown flag: --watch`: cập nhật Docker Desktop (Compose 2.23 trở lên).
 - Umami khởi động lâu, `db` chưa healthy: chờ thêm, xem `docker compose logs db`.
 - `port is already allocated`: còn container của bài trước; `docker ps` rồi `docker rm -f <tên>`.
 - [Tùy chọn: máy mạnh] Chạy Umami + Postgres + Watch cùng lúc cần khoảng 2 GB RAM trống. Máy yếu thì chỉ chạy `docker compose up --build --watch web` khi thử Watch, rồi tắt và chạy phần phân tích riêng.

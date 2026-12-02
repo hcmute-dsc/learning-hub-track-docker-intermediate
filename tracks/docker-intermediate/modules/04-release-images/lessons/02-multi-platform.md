@@ -2,7 +2,7 @@
 uid: 01a2316f-3cf0-7663-a8a8-c794278ff07f
 slug: multi-platform
 title: "Một image cho nhiều loại CPU"
-estimatedMinutes: 35
+estimatedMinutes: 40
 objectives:
   - "Chuẩn bị builder build được nhiều nền tảng: containerd image store hoặc driver docker-container"
   - "Build linux/amd64 và linux/arm64 rồi push trong một lệnh"
@@ -100,7 +100,7 @@ Sửa `Dockerfile` của `hello-go`:
 
 ```dockerfile
 # ---- Stage 1: build, luôn chạy trên CPU của máy bạn ----
-FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -109,7 +109,7 @@ COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o /out/hello .
 
 # ---- Stage 2: chạy, đúng nền tảng đích ----
-FROM alpine:3.22
+FROM alpine:3.24
 RUN adduser -D -u 10001 app
 COPY --from=build /out/hello /usr/local/bin/hello
 USER app

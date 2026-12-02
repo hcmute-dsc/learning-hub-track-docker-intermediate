@@ -14,7 +14,7 @@ summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dock
 language: vi
 # beginner | intermediate | advanced
 level: intermediate
-estimatedHours: 14
+estimatedHours: 18
 tags: [docker, compose, devops]
 # Học xong track, người học làm được gì (2–5 ý, bắt đầu bằng động từ)
 outcomes:

@@ -2,7 +2,7 @@
 uid: 01a23170-108c-734e-992c-42ad05f40816
 slug: env-arg
 title: "ENV và ARG: biến lúc build, biến lúc chạy"
-estimatedMinutes: 20
+estimatedMinutes: 35
 objectives:
   - "Phân biệt ARG (chỉ có lúc build) và ENV (nằm lại trong image, có lúc chạy)"
   - "Truyền giá trị bằng --build-arg và -e, rồi đọc lại bằng docker inspect"
@@ -101,10 +101,10 @@ docker image inspect --format '{{json .Config.Env}}' hello-env:1.2.0
 ```
 
 ```text
-["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","GREETING=Xin chào","APP_VERSION=1.2.0"]
+["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","APP_VERSION=1.2.0","GREETING=Xin chào"]
 ```
 
-**Đọc hiểu:** `.Config.Env` là danh sách `ENV` của image. `{{json …}}` in dạng JSON. Lệnh chạy được cả PowerShell lẫn bash vì cả chuỗi nằm trong dấu nháy đơn. Mọi `ENV` đều ở đây, ai có image là đọc được.
+**Đọc hiểu:** `.Config.Env` là danh sách `ENV` của image, theo thứ tự các dòng `ENV` trong Dockerfile (`APP_VERSION` đứng trước vì bạn vừa thêm nó ngay dưới `ARG`). `{{json …}}` in dạng JSON. Lệnh chạy được cả PowerShell lẫn bash vì cả chuỗi nằm trong dấu nháy đơn. Mọi `ENV` đều ở đây, ai có image là đọc được.
 
 ## 5. Vì sao không đưa mật khẩu vào ARG hay ENV
 
@@ -127,12 +127,33 @@ RUN --mount=type=secret,id=api_token \
     echo "Token dài $(wc -c < /run/secrets/api_token) ký tự"
 ```
 
-```bash
-echo "token-gia-123" > token.txt
-docker build --secret id=api_token,src=token.txt -t hello-secret .
+Tạo file `token.txt` chứa token giả. Trên Windows **không** dùng `echo "…" > token.txt`: PowerShell 5.1 ghi file dạng UTF-16, nên số ký tự sai và token thật sẽ hỏng. Lệnh dưới ghi UTF-8, không BOM, không xuống dòng:
+
+```powershell os=windows
+[IO.File]::WriteAllText((Join-Path $PWD "token.txt"), "token-gia-123")
+docker build --no-cache --progress=plain --secret id=api_token,src=token.txt -t hello-secret .
 ```
 
-**Đọc hiểu:** `--mount=type=secret,id=api_token` gắn file bí mật vào `/run/secrets/api_token` chỉ trong lúc `RUN` này chạy. `--secret id=…,src=token.txt` nói file nào trên máy bạn là bí mật đó. Dòng `# syntax=…` đầu file bài 3 giải thích. Nhớ thêm `token.txt` vào `.gitignore` và `.dockerignore`.
+```bash os=macos,linux
+printf 'token-gia-123' > token.txt
+docker build --no-cache --progress=plain --secret id=api_token,src=token.txt -t hello-secret .
+```
+
+Trong log build có dòng:
+
+```text
+#5 0.215 Token dài 13 ký tự
+```
+
+**Đọc hiểu:**
+
+- `[IO.File]::WriteAllText(…)` (PowerShell) và `printf` (bash): ghi đúng 13 ký tự `token-gia-123` vào file, không thêm gì khác. `Join-Path $PWD "token.txt"` ghép thư mục đang đứng (`$PWD`) với tên file, vì lệnh .NET `WriteAllText` cần đường dẫn đầy đủ.
+- `--mount=type=secret,id=api_token` gắn file bí mật vào `/run/secrets/api_token` chỉ trong lúc `RUN` này chạy.
+- `--secret id=…,src=token.txt` nói file nào trên máy bạn là bí mật đó.
+- `--progress=plain` (*tiến trình dạng chữ thường*): in đầy đủ log của từng bước. Thiếu cờ này, Docker thu gọn log nên bạn không thấy dòng `Token dài …`.
+- `--no-cache`: chạy lại mọi bước. Nếu bước `RUN` lấy từ cache (`CACHED`), nó không chạy nên không in gì. Số `#5` và thời gian trên máy bạn có thể khác.
+
+Dòng `# syntax=…` đầu file bài 3 giải thích. Nhớ thêm `token.txt` vào `.gitignore` và `.dockerignore`.
 
 Còn bí mật **lúc chạy** (mật khẩu database) thì truyền khi chạy, như file `.env` của Compose ở track cơ bản, không đóng vào image.
 
@@ -155,6 +176,7 @@ Còn bí mật **lúc chạy** (mật khẩu database) thì truyền khi chạy,
 | Dòng cuối vẫn là `phiên bản dev` | Quên `--build-arg`, hoặc gõ sai tên biến (phân biệt hoa thường) |
 | PowerShell in chữ tiếng Việt bị lỗi font | Chỉ là hiển thị; chạy `chcp 65001` hoặc dùng Windows Terminal |
 | `--secret` báo `not found` | Kiểm tra `src=` trỏ đúng file và đang đứng đúng thư mục |
+| Không thấy dòng `Token dài …` | Thêm `--progress=plain`; nếu bước đó hiện `CACHED` thì thêm `--no-cache` |
 | Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 
 ## Tóm tắt

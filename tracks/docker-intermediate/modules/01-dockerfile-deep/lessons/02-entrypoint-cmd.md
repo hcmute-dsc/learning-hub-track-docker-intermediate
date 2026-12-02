@@ -2,7 +2,7 @@
 uid: 01a23170-108c-78b2-93d2-7f7a9c55b63e
 slug: entrypoint-cmd
 title: "ENTRYPOINT và CMD"
-estimatedMinutes: 20
+estimatedMinutes: 25
 objectives:
   - "Phân biệt dạng exec và dạng shell, và biết vì sao nên dùng dạng exec"
   - "Biết khi nào dùng ENTRYPOINT, khi nào dùng CMD, và hai lệnh kết hợp thế nào"

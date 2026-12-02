@@ -2,7 +2,7 @@
 uid: 01a23170-108c-77fa-986c-f60de677fab4
 slug: multi-stage-deep
 title: "Multi-stage cho ứng dụng thực tế"
-estimatedMinutes: 25
+estimatedMinutes: 40
 objectives:
   - "Viết multi-stage cho app front-end Vite: build bằng Node, chạy bằng nginx"
   - "Dùng --target để build riêng một stage, ví dụ stage chạy test"

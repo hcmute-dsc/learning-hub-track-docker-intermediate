@@ -26,6 +26,7 @@ Mọi bài học và bài tập phải đạt 6 tiêu chí trong [TEACHING.md](T
 - Bài mới cần `uid` mới: `node -e "console.log(crypto.randomUUID())"`.
 - Repo chỉ có **một** thư mục `tracks/<slug>/`, tên trùng `slug` trong `track.yaml`.
 - Mỗi bài học và bài tập phải có tên trong `module.yaml`, nếu không sẽ bị lỗi "orphan".
+- **Thời lượng trung thực:** `estimatedMinutes` = thời gian đọc (khoảng 10 phút cho 1.000 chữ) + thời gian thực hành thật (gõ lệnh, chờ tải và build, sửa lỗi thường gặp); `estimatedHours` trong `track.yaml` = tổng các bài, làm tròn.
 - Không dùng HTML chạy được code (`<script>`, `<iframe>`, `onclick=`…) ngoài khối code.
 - Lời giải và test ẩn của bài `code` **không** đặt ở repo công khai này (đặc tả §3.6, §3.8).
 - Nội dung lấy từ nguồn khác: ghi nguồn và tác giả trong PR, và trong `track.yaml` (`source`) nếu là cả track.

@@ -193,7 +193,7 @@
 
 - term: Compose Watch
   literal: Compose theo dõi
-  meaning: Tính năng của Compose (2.22 trở lên) theo dõi file trên máy và tự cập nhật container khi file đổi. Khai báo trong develop.watch, chạy bằng docker compose up --watch.
+  meaning: Tính năng của Compose (2.23 trở lên) theo dõi file trên máy và tự cập nhật container khi file đổi. Khai báo trong develop.watch, chạy bằng docker compose up --watch.
   example: docker compose up --watch
   see: [sync, rebuild, sync+restart]
 
@@ -297,7 +297,7 @@
 - term: platform
   literal: nền tảng
   meaning: Hệ điều hành và kiến trúc CPU mà một image chạy được, ví dụ linux/amd64 hay linux/arm64.
-  example: docker run --rm --platform linux/arm64 alpine:3.22 uname -m
+  example: docker run --rm --platform linux/arm64 alpine:3.24 uname -m
   see: [emulation, cross-compile]
 
 - term: emulation
@@ -315,7 +315,7 @@
   expansion: build platform
   literal: nền tảng build
   meaning: Biến ARG BuildKit tự đặt, là nền tảng của máy đang build. Dùng trong FROM để stage build chạy nguyên bản.
-  example: FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS build
+  example: FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
   see: [TARGETARCH, cross-compile]
 
 - term: TARGETARCH

@@ -65,7 +65,7 @@ USER 101
 COPY --chown=101:101 site/ /usr/share/nginx/html/
 ```
 
-**Đọc hiểu:** image gốc chạy bằng user `nginx` (uid 101). Compose Watch (bước 2) cần user trong container **ghi được** vào thư mục đích, nên ta tạm đổi sang `root` đúng một lệnh để giao **riêng thư mục** trang web (không `-R`) cho uid 101, trả về `USER 101`, rồi chép file bằng `COPY --chown` như chương 2. Nhớ sửa `ports` thành `"8080:8080"` và healthcheck thành `http://localhost:8080/`.
+**Đọc hiểu:** image gốc chạy bằng user `nginx` (uid 101). Compose Watch (bước 2) cần user trong container **ghi được** vào thư mục đích, nên ta tạm đổi sang `root` đúng một lệnh để giao **riêng thư mục** trang web (không `-R`) cho uid 101, trả về `USER 101`, rồi chép file bằng `COPY --chown` như chương 2. Nhớ sửa `ports` thành `"8080:8080"` và healthcheck thành `http://127.0.0.1:8080/`. Dùng `127.0.0.1` thay cho `localhost`: trên Alpine, `localhost` có thể thành `::1` (IPv6), và nếu app chỉ nghe IPv4 thì healthcheck báo lỗi dù app vẫn chạy; gọi thẳng `127.0.0.1` thì khỏi phải đoán (chương 3, bài "Gỡ lỗi Compose nâng cao").
 
 Đổi cổng bên trong làm hỏng cách chạy cũ (`docker run -p 8080:80 …` không còn chạy). Đó là một **breaking change** (*thay đổi phá vỡ*), nên theo semver, bản phát hành tiếp theo là **`2.0.0`**, không phải `1.x`.
 
@@ -90,11 +90,11 @@ services:
 
 **Đọc hiểu:** trang tĩnh chỉ cần chép file mới vào (`sync`); chương trình Go phải biên dịch lại nên dùng `rebuild`. Chạy `docker compose up --watch`, sửa `index.html`, F5 là thấy.
 
-**Bước 3. Tách file.** Chuyển `umami` và `db` sang `umami/compose.yaml`, gọi bằng `include`; thêm một công cụ xem database (ví dụ `adminer`) với `profiles: [tools]` (chương 3, bài "Tách compose.yaml"). Kiểm tra bằng `docker compose config`: không có cảnh báo biến chưa đặt.
+**Bước 3. Tách file.** Chuyển `umami` và `db` sang `umami/compose.yaml`, gọi bằng `include`; thêm một công cụ xem database (ví dụ `adminer`) với `profiles: [tools]` và cổng `"8090:8080"` (chương 3, bài "Tách compose.yaml"; 8080 và 8081 đã dành cho `web` và `hello`). Nếu `umami/compose.yaml` vẫn dùng `${POSTGRES_PASSWORD}` và `env_file: .env`, đọc lại mục "Biến `${…}` trong file được include" của bài đó: `${…}` vẫn lấy được từ `.env` gốc, còn `env_file: .env` phải đổi thành `../.env`. Kiểm tra bằng `docker compose config`: không có cảnh báo biến chưa đặt.
 
 **Bước 4. `hello` an toàn.** Dockerfile multi-stage, `USER` không phải root, cross-compile như chương 4. Kiểm tra: `docker compose exec hello whoami` **không** in `root`.
 
-**Bước 5. Quét.** Quét **mọi image bạn tự build** bằng Trivy, đúng lệnh của chương 2 (bài "Quét lỗ hổng image"), chỉ đổi tên image cuối lệnh, ví dụ `… aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL my-site-web`. Tên image Compose tự đặt xem bằng `docker compose images`. Còn CRITICAL thì đổi image nền hoặc nâng phiên bản, rồi quét lại. Dán phần tóm tắt kết quả vào mô tả PR.
+**Bước 5. Quét.** Quét **mọi image bạn tự build** bằng Trivy, đúng lệnh của chương 2 (bài "Quét lỗ hổng image"), chỉ đổi tên image cuối lệnh, ví dụ `… aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL my-site-web`. Compose tự đặt tên image là `<tên project>-<tên service>`, và tên project mặc định là **tên thư mục** chứa `compose.yaml`: repo ở thư mục `my-site` thì ra `my-site-web`, `my-site-hello`; bản clone ở thư mục `kiem-tra` (mục 4) thì ra `kiem-tra-web`. Xem đúng tên trên máy bạn bằng `docker compose images`. Còn CRITICAL thì đổi image nền hoặc nâng phiên bản, rồi quét lại. Dán phần tóm tắt kết quả vào mô tả PR.
 
 **Bước 6. Ghim digest.** Với mọi image bạn **không** tự build (`umami`, `postgres`, `adminer`), đọc digest của index bằng `docker buildx imagetools inspect` và ghi dạng `tên:tag@sha256:…` (chương 4, bài "Digest và ghim phiên bản").
 
@@ -116,7 +116,20 @@ flowchart LR
 
 **Definition of done** (*định nghĩa "xong"*) là danh sách điều kiện mà nhóm thống nhất: chưa đủ thì chưa gọi là xong. Của dự án này:
 
-```bash
+```powershell os=windows
+git clone https://github.com/ten-ban/my-site.git kiem-tra
+cd kiem-tra
+Copy-Item .env.example .env
+docker compose config --quiet
+docker compose up -d --wait
+docker compose ps
+docker compose exec web whoami
+docker compose exec hello whoami
+docker compose --profile tools up -d
+docker compose --profile tools down -v
+```
+
+```bash os=macos,linux
 git clone https://github.com/ten-ban/my-site.git kiem-tra
 cd kiem-tra
 cp .env.example .env
@@ -129,9 +142,7 @@ docker compose --profile tools up -d
 docker compose --profile tools down -v
 ```
 
-(PowerShell: `Copy-Item .env.example .env`.)
-
-**Đọc hiểu:** `config --quiet` chỉ in gì đó khi file lỗi. `up -d --wait` phải xong không lỗi, `ps` thấy mọi service `healthy` và **không** thấy `adminer` (profile chưa bật). Hai lệnh `whoami` không được in `root`. Bật profile `tools` thì `adminer` mới chạy. Cuối cùng dọn sạch, kể cả volume.
+**Đọc hiểu:** `Copy-Item` (PowerShell) và `cp` (bash, *copy*) cùng chép file mẫu thành `.env`. `config --quiet` chỉ in gì đó khi file lỗi. `up -d --wait` phải xong không lỗi, `ps` thấy mọi service `healthy` và **không** thấy `adminer` (profile chưa bật). Hai lệnh `whoami` không được in `root`. Bật profile `tools` thì `adminer` mới chạy. Cuối cùng dọn sạch, kể cả volume.
 
 Thêm: `docker logout ghcr.io` rồi `docker pull` hai image của bạn vẫn được.
 
@@ -148,8 +159,9 @@ Như track cơ bản (chương 8, bài "Nộp qua pull request"): mở PR từ n
 | Lỗi | Cách sửa |
 | --- | --- |
 | Watch báo `permission denied` khi sync | User trong container không ghi được vào `target`: xem lại bước 1 (`chown`, `--chown`) |
-| `web` mãi `unhealthy` sau khi đổi image | Healthcheck vẫn gọi cổng 80; đổi sang `http://localhost:8080/` |
-| `docker compose config` báo `variable is not set` | File trong `include` không thấy biến trong `.env`; xem lại bài "Tách compose.yaml" ở chương 3 |
+| `web` mãi `unhealthy` sau khi đổi image | Healthcheck vẫn gọi cổng 80; đổi sang `http://127.0.0.1:8080/` |
+| `docker compose config` báo `variable is not set` | Biến không có trong `.env` gốc lẫn `.env` cạnh file được include. Xem mục "Biến `${…}` trong file được include" của bài "Tách compose.yaml" ở chương 3 |
+| `env file … umami/.env not found` | `env_file: .env` trong `umami/compose.yaml` tính từ thư mục `umami/`; đổi thành `../.env` |
 | Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). **Che token và mật khẩu** trước khi gửi |
 
 Nguồn: [Docker docs: Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/), [Compose include](https://docs.docker.com/compose/how-tos/multiple-compose-files/include/), [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged).
