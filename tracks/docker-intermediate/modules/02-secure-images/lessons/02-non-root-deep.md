@@ -2,7 +2,7 @@
 uid: 01a23170-108c-7d28-acd4-bda407c8fc02
 slug: non-root-deep
 title: "Chạy container không cần quyền root"
-estimatedMinutes: 20
+estimatedMinutes: 35
 objectives:
   - "Giải thích attack surface và vì sao container mặc định chạy bằng root"
   - "Xử lý quyền file khi đổi USER bằng COPY --chown"

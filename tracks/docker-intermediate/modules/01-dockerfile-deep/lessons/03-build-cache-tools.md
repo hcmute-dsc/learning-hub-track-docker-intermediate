@@ -2,7 +2,7 @@
 uid: 01a23170-108c-7ac3-9285-220f2b9a55d5
 slug: build-cache-tools
 title: "BuildKit, Buildx, builder và cache mount"
-estimatedMinutes: 25
+estimatedMinutes: 35
 objectives:
   - "Gọi đúng tên: Buildx là CLI, BuildKit là bộ build, builder là một phiên bản BuildKit đang chạy"
   - "Dùng RUN --mount=type=cache để cài thư viện nhanh hơn, và phân biệt nó với layer cache"

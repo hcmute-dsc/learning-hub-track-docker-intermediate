@@ -2,7 +2,7 @@
 uid: 01a23170-108d-7a20-978d-af89b8818577
 slug: image-scanning
 title: "Quét lỗ hổng image"
-estimatedMinutes: 25
+estimatedMinutes: 30
 objectives:
   - "Quét image bằng Trivy chạy trong container (không cần tài khoản) và đọc mức CRITICAL, HIGH"
   - "So sánh số lỗ hổng giữa image một stage và multi-stage"
@@ -64,7 +64,7 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/roo
 Báo cáo có bảng tóm tắt, rồi mỗi **target** (*đối tượng*: hệ điều hành của image, file chạy Go, thư viện Node…) một bảng. Hình dạng (số và mã CVE của bạn sẽ khác, vì cơ sở dữ liệu đổi mỗi ngày):
 
 ```text
-hello-go:single (alpine 3.22.x)
+hello-go:single (alpine 3.24.x)
 Total: 1 (HIGH: 1, CRITICAL: 0)
 
 │ Library │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │ Title │
@@ -96,7 +96,7 @@ Thường `hello-go:single` có nhiều hơn hẳn: nó mang cả bộ công c�
 Ba cách, từ dễ tới khó:
 
 1. **Build lại với image nền mới nhất của cùng tag**: `docker build --pull -t hello-go:multi .` (`--pull` bắt Docker tải lại `alpine:…` thay vì dùng bản cũ trên máy). Nhiều lỗ hổng đã được vá trong bản mới của cùng tag.
-2. **Nâng phiên bản**: ví dụ `golang:1.25-alpine` → `golang:1.27-alpine`, `alpine:3.22` → `alpine:3.24`. File chạy Go mang thư viện chuẩn của Go, nên Go cũ cũng bị báo lỗ hổng.
+2. **Nâng phiên bản**: ví dụ từ bản cũ `golang:1.25-alpine`, `alpine:3.22` lên bản track này dùng, `golang:1.27-alpine`, `alpine:3.24`. File chạy Go mang thư viện chuẩn của Go, nên Go cũ cũng bị báo lỗ hổng.
 3. **Đổi image nền**: sang distroless (bài 1) để bớt hẳn gói.
 
 Sửa xong thì **quét lại** và so số. Lỗ hổng `affected` (chưa có bản sửa) thì ghi lại, theo dõi, không phải lúc nào cũng xử lý được ngay. Thêm `--ignore-unfixed` để chỉ hiện những lỗ hổng sửa được.

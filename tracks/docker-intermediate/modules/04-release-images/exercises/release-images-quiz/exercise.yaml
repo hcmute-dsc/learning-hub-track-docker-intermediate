@@ -48,7 +48,7 @@ spec:
       explanation: "Driver docker mặc định chỉ build nhiều nền tảng khi Docker dùng containerd image store. Chạy hai lệnh cùng tag thì lần sau ghi đè lần trước, không tạo index."
     - id: q5
       type: single
-      prompt: "Trong Dockerfile cross-compile, dòng `FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS build` có tác dụng gì?"
+      prompt: "Trong Dockerfile cross-compile, dòng `FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build` có tác dụng gì?"
       options:
         - "Stage build chạy bằng CPU của máy đang build, nên go build không phải giả lập"
         - "Image cuối cùng sẽ chạy trên CPU của máy đang build"

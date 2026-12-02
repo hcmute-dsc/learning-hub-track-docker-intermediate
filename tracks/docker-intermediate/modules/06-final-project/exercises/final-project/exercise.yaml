@@ -4,7 +4,7 @@ title: "Dự án cuối khóa: nâng cấp stack của bạn"
 type: project
 difficulty: hard
 lesson: project-guide
-estimatedMinutes: 240
+estimatedMinutes: 300
 requiresReview: true
 capstone: true
 # Muốn khóa theo docker-basics/final-project/final-project, nhưng validator của repo track

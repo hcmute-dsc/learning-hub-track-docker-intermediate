@@ -4,7 +4,7 @@ title: "Kiểm tra: Engine API và orchestration"
 type: quiz
 difficulty: easy
 lesson: orchestration
-estimatedMinutes: 8
+estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:
   shuffle: true

@@ -2,7 +2,7 @@
 uid: 01a23170-108d-757c-bffa-143a20be21f1
 slug: compose-debugging-deep
 title: "Gỡ lỗi Compose nâng cao"
-estimatedMinutes: 20
+estimatedMinutes: 25
 objectives:
   - "Gỡ ca container healthy mà không vào được: sai cổng, app chỉ nghe 127.0.0.1"
   - "Chỉnh interval, timeout, retries, start_period, start_interval của healthcheck"

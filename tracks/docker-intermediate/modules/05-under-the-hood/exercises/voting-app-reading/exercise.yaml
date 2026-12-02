@@ -4,11 +4,11 @@ title: "Đọc hiểu một hệ nhiều service: example-voting-app"
 type: self_check
 difficulty: medium
 lesson: orchestration
-estimatedMinutes: 45
+estimatedMinutes: 75
 authors: [github:TienNHM]
 spec:
   checklist:
-    - "Đã clone dockersamples/example-voting-app và chạy được bằng docker compose up -d --wait"
+    - "Đã clone dockersamples/example-voting-app, chuyển về commit 63e9150 và chạy được bằng docker compose up -d --wait"
     - "Đã bình chọn ở http://localhost:8080 và thấy kết quả đổi ở http://localhost:8081"
     - "Đã vẽ sơ đồ: service nào gửi dữ liệu cho service nào, qua network nào"
     - "Trả lời được: có mấy service chạy mặc định, viết bằng ngôn ngữ nào, vì sao service seed không chạy"

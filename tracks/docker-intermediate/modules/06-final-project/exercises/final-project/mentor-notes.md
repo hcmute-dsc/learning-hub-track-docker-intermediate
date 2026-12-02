@@ -19,7 +19,7 @@ Image nhiều nền tảng: `docker buildx imagetools inspect ghcr.io/<tên>/hel
 
 - Watch báo `permission denied` khi sync: thư mục đích thuộc `root` trong khi container chạy uid 101. Gợi ý bước 1 của bài hướng dẫn (`chown` thư mục, `COPY --chown`).
 - `web` unhealthy sau khi đổi sang `nginx-unprivileged`: healthcheck và `ports` vẫn dùng cổng 80.
-- File trong `include` không đọc được biến của `.env` ở thư mục gốc: `docker compose config` báo `variable is not set`. Chỉ về bài "Tách compose.yaml" ở chương 3.
+- `docker compose config` báo `variable is not set` hoặc `env file … not found` sau khi tách file: biến không có trong `.env` gốc lẫn `umami/.env`, hoặc `env_file: .env` trong `umami/compose.yaml` đang trỏ tới `umami/.env` (cần `../.env`). Chỉ về mục "Biến `${…}` trong file được include" của bài "Tách compose.yaml" ở chương 3.
 - Ghim digest của manifest `linux/amd64` thay vì index: chạy được trên Windows nhưng sai trên Mac chip Apple.
 - Giữ tag `1.x` cho `my-site` sau khi đổi cổng: nhắc semver, đổi cổng là breaking change.
 - Lộ bí mật (token, mật khẩu) trong lịch sử Git hay trong ảnh chụp: góp ý **riêng tư**, hướng dẫn đổi mật khẩu, thu hồi token. Không nêu giá trị bí mật trong nhận xét công khai.

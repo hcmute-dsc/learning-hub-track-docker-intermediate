@@ -4,7 +4,7 @@ title: "Thực hành: môi trường code bằng Compose"
 type: self_check
 difficulty: medium
 lesson: compose-debugging-deep
-estimatedMinutes: 50
+estimatedMinutes: 60
 prerequisites:
   - docker-intermediate/dockerfile-deep/node-image-lab
 authors: [github:TienNHM]

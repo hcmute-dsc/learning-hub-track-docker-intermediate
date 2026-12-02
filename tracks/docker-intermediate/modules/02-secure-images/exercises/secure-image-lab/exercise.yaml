@@ -4,7 +4,7 @@ title: "Thực hành: image front-end nhỏ, không root và đã quét"
 type: self_check
 difficulty: medium
 lesson: image-scanning
-estimatedMinutes: 45
+estimatedMinutes: 50
 prerequisites:
   - docker-intermediate/dockerfile-deep/node-image-lab
 authors: [github:TienNHM]

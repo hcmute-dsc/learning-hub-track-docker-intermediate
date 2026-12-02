@@ -4,7 +4,7 @@ title: "Thực hành: image Node có phiên bản, CMD đúng và cache mount"
 type: self_check
 difficulty: medium
 lesson: build-cache-tools
-estimatedMinutes: 40
+estimatedMinutes: 50
 authors: [github:TienNHM]
 spec:
   checklist:

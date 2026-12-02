@@ -47,7 +47,7 @@ Track cần:
 
 | Thành phần | Tối thiểu | Vì sao |
 | --- | --- | --- |
-| Docker Compose | **2.22** | Compose Watch (`develop.watch`, `up --watch`) ở chương 3; `include` cần 2.20 |
+| Docker Compose | **2.23** | Compose Watch (`develop.watch`, `up --watch`) ở chương 3, kể cả `action: sync+restart` (có từ 2.23.0); `include` cần 2.20 |
 | Docker Engine | 25 | `start_interval` của healthcheck ở chương 3 |
 | Buildx | có sẵn trong Docker Desktop | `RUN --mount`, `--target`, builder ở chương 1–2 |
 
@@ -63,7 +63,7 @@ docker run --rm hello-world
 Kết quả mong đợi:
 
 - dòng đầu là số phiên bản Engine từ `25` trở lên;
-- `Docker Compose version v2.22` trở lên (máy mới có thể hiện `v5.x`, cũng được);
+- `Docker Compose version v2.23` trở lên (máy mới có thể hiện `v5.x`, cũng được);
 - `github.com/docker/buildx v0.x …`;
 - `Hello from Docker!`.
 
@@ -87,7 +87,7 @@ docker run --privileged --rm tonistiigi/binfmt --install all
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `unknown flag: --watch` | Compose cũ hơn 2.22: cập nhật Docker Desktop (hoặc gói `docker-compose-plugin` trên Linux) |
+| `unknown flag: --watch` | Compose cũ hơn 2.23: cập nhật Docker Desktop (hoặc gói `docker-compose-plugin` trên Linux) |
 | `Cannot connect to the Docker daemon` | Docker Desktop chưa chạy: mở nó, chờ **Engine running** |
 | Chữ tiếng Việt trong PowerShell bị lỗi | Dùng Windows Terminal, hoặc chạy `chcp 65001` |
 

@@ -2,7 +2,7 @@
 uid: 01a23170-108d-79a3-a770-07c4cff7324c
 slug: split-compose
 title: "Tách compose.yaml: include, override, profiles"
-estimatedMinutes: 25
+estimatedMinutes: 35
 objectives:
   - "Tách Umami + Postgres ra file riêng và gọi bằng include"
   - "Phân biệt include với nhiều file -f (file sau đè file trước) và compose.override.yaml"
@@ -88,6 +88,15 @@ services:
 
 **include** (*bao gồm*) nạp file kia như một phần của ứng dụng. Mỗi file giữ thư mục riêng của nó: đường dẫn tương đối trong `analytics/compose.yaml` vẫn tính từ `analytics/`. Nhờ vậy nhóm làm phân tích sửa file của họ mà không đụng file của bạn. Cần Compose 2.20 trở lên.
 
+**Biến `${…}` trong file được include.** Ví dụ trên chỉ dùng `env_file`. Nếu `analytics/compose.yaml` có viết `${POSTGRES_PASSWORD}` (*variable substitution*, thay biến, như track cơ bản), Compose tìm giá trị theo thứ tự:
+
+| Thứ tự | Nơi tìm | Ghi chú |
+| --- | --- | --- |
+| 1 | Biến của project **chính**: biến môi trường trong terminal, rồi `.env` cạnh `compose.yaml` **chính** | Thắng khi trùng tên, để project chính chỉnh được phần được include |
+| 2 | `.env` trong **thư mục của file được include** (`analytics/.env`) | Chỉ là giá trị mặc định |
+
+Không thấy ở cả hai nơi thì `docker compose config` cảnh báo `The "POSTGRES_PASSWORD" variable is not set` và thay bằng chuỗi rỗng. Đừng nhầm với `env_file: .env`: đó là **đường dẫn file**, tính từ thư mục của file được include, nên nó trỏ tới `analytics/.env`, không phải `.env` gốc. Muốn dùng `.env` gốc thì viết `env_file: ../.env`.
+
 ## 2. override: thêm phần chỉ dùng lúc code
 
 Khối `develop.watch` của bài trước chỉ dùng lúc code. Chuyển nó sang `compose.override.yaml`:
@@ -139,7 +148,7 @@ Bạn muốn một công cụ xem database trên trình duyệt, nhưng không p
     image: adminer:5.5.1
     profiles: [tools]
     ports:
-      - "8081:8080"
+      - "8090:8080"
     depends_on: [db]
 ```
 
@@ -150,7 +159,7 @@ docker compose up -d
 docker compose --profile tools up -d
 ```
 
-**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Mở `http://localhost:8081`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
+**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Adminer nghe cổng 8080 bên trong; trên máy ta mở ra **8090** vì 8080 và 8081 đã dành cho `web` và `hello` ở dự án cuối của track cơ bản, và bạn sẽ thêm adminer vào chính dự án đó ở chương 6. Mở `http://localhost:8090`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
 
 ## 4. Kiểm tra kết quả gộp
 
@@ -171,6 +180,7 @@ docker compose config --profiles
 | Đặt `env_file: analytics/.env` trong `analytics/compose.yaml` | Đường dẫn tính từ thư mục của file đó: `env_file: .env` |
 | Ngạc nhiên vì `node --watch` chạy cả khi "chạy thật" | `compose.override.yaml` được đọc tự động; chạy thật thì `-f compose.yaml` |
 | `docker compose down` mà adminer vẫn chạy | Thêm `--profile tools` vào lệnh `down` |
+| `env_file: .env` trong `analytics/compose.yaml` mà mong đọc `.env` gốc | `env_file` tính từ thư mục file được include; dùng `../.env`, hoặc để biến trong `analytics/.env` |
 
 ## 6. Ngoài thực tế
 

@@ -68,7 +68,7 @@ Image đã có trên GHCR và không muốn build lại? Chép thẳng giữa ha
 docker buildx imagetools create -t ten-ban/hello-go:1.0.1 ghcr.io/ten-ban/hello-go:1.0.1
 ```
 
-**Đọc hiểu:** `imagetools create` tạo image index mới ở tên đích (`-t`) từ image nguồn, chép cả các nền tảng. Kiểm tra bằng `docker buildx imagetools inspect ten-ban/hello-go:1.0.1`: digest của index phải **giống hệt** bản trên GHCR, vì nội dung giống hệt.
+**Đọc hiểu:** `imagetools create` tạo image index mới ở tên đích (`-t`) từ image nguồn, chép cả các nền tảng. Kiểm tra bằng `docker buildx imagetools inspect ten-ban/hello-go:1.0.1`: phải thấy đủ các nền tảng như bản trên GHCR. Digest của index **thường giống** bản trên GHCR, vì danh sách manifest giống nhau, nhưng không phải lúc nào cũng vậy: `imagetools create` viết lại index, và có thể thêm hoặc bớt chú thích (*annotation*) hay đổi kiểu (*media type*), làm digest của index khác đi. Digest của từng manifest nền tảng (`linux/amd64`, `linux/arm64`) thì giữ nguyên. Lúc ghim, lấy digest từ đúng registry bạn sẽ pull.
 
 Xong thì `docker logout` (Docker Hub) để máy không giữ token lâu hơn cần.
 

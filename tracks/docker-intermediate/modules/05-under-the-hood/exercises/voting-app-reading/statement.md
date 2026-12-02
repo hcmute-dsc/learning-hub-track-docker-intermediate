@@ -9,11 +9,12 @@ Cần khoảng **2 GB RAM trống** và vài GB ổ đĩa. Lần đầu build t�
    ```bash
    git clone https://github.com/dockersamples/example-voting-app.git
    cd example-voting-app
+   git switch --detach 63e9150
    docker compose up -d --wait
    docker compose ps
    ```
 
-   **Đọc hiểu:** file Compose của repo này tên `docker-compose.yml` (tên cũ, Compose vẫn tự tìm thấy). `--wait` chờ các service có healthcheck chuyển sang `healthy` rồi mới trả lời.
+   **Đọc hiểu:** `git switch --detach 63e9150` đưa repo về **đúng commit** mà đáp án bên dưới dựa vào (*detach* = *tách ra*: không đứng trên nhánh nào, chỉ để đọc, bạn không commit gì nên không sao). Repo gốc vẫn có thể đổi sau này; ghim commit giúp câu hỏi và đáp án luôn khớp. File Compose của repo này tên `docker-compose.yml` (tên cũ, Compose vẫn tự tìm thấy). `--wait` chờ các service có healthcheck chuyển sang `healthy` rồi mới trả lời.
 
 2. **Dùng thử.** Mở <http://localhost:8080>, bình chọn "Cats" hoặc "Dogs". Mở <http://localhost:8081> xem kết quả. Đổi lựa chọn ở trang 8080, kết quả đổi theo. (Mỗi trình duyệt chỉ tính một phiếu.)
 
@@ -49,7 +50,7 @@ Cần khoảng **2 GB RAM trống** và vài GB ổ đĩa. Lần đầu build t�
 <details>
 <summary>Đáp án gợi ý</summary>
 
-Đáp án viết theo repo ở commit `63e9150` (tháng 10/2024). Repo đổi sau đó thì tin file trên máy bạn, và báo mentor để sửa đáp án.
+Đáp án viết theo repo ở commit `63e9150` (tháng 10/2024), đúng commit bạn đã `git switch` ở bước 1. Quên bước đó mà thấy file khác đáp án thì chạy `git switch --detach 63e9150` rồi đọc lại. Commit này còn dùng image `dotnet/sdk:7.0` đã hết hỗ trợ: dùng để đọc hiểu thì được, đừng chép vào dự án thật.
 
 1. **5 service:** `vote` (Python, Flask), `result` (Node.js), `worker` (.NET, C#), `redis` (image `redis:alpine`), `db` (image `postgres:15-alpine`).
 2. `seed` có `profiles: ["seed"]`, nên chỉ chạy khi bật profile đó: `docker compose --profile seed up -d`. Nó gửi 3.000 phiếu vào `vote` để thử tải.
