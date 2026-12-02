@@ -1,6 +1,6 @@
 uid: 01a23170-108c-7317-95b5-95e60edb39e3
 slug: compose-dev
-title: "Compose cho lúc code"
+title: "Compose cho môi trường phát triển"
 summary: "Compose Watch để sửa code là container tự cập nhật, tách compose.yaml bằng include, override và profiles, và gỡ các ca khó như container healthy mà không vào được."
 lessons:
   - 01-compose-watch

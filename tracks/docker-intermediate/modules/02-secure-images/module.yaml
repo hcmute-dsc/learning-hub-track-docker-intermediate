@@ -1,6 +1,6 @@
 uid: 01a23170-108c-746b-990e-ba4261eb560e
 slug: secure-images
-title: "Image nhỏ và an toàn"
+title: "Tối ưu và bảo mật image"
 summary: "Multi-stage cho app front-end, build riêng một stage bằng --target, chọn image nền (alpine, slim, distroless, scratch), chạy không phải root cho đúng, và quét lỗ hổng image bằng Trivy."
 lessons:
   - 01-multi-stage-deep

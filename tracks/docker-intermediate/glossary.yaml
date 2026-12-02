@@ -12,7 +12,7 @@
 # Từ đã học ở track docker-basics (image, container, layer, volume…) không lặp lại ở đây.
 # Thứ tự không quan trọng: site xếp A–Z.
 
-# ---- Chương 1: Dockerfile kỹ hơn ----
+# ---- Chương 1: Viết Dockerfile chuyên nghiệp ----
 
 - term: ARG
   expansion: argument
@@ -106,7 +106,7 @@
   meaning: Lệnh của Docker Desktop hỏi vài câu rồi sinh Dockerfile, .dockerignore, compose.yaml. Là bản nháp, phải đọc lại trước khi dùng.
   example: docker init
 
-# ---- Chương 2: Image nhỏ và an toàn ----
+# ---- Chương 2: Tối ưu và bảo mật image ----
 
 - term: build target
   literal: đích build
@@ -189,7 +189,7 @@
   example: docker scout quickview app
   see: [Trivy]
 
-# ---- Chương 3: Compose cho lúc code ----
+# ---- Chương 3: Compose cho môi trường phát triển ----
 
 - term: Compose Watch
   literal: Compose theo dõi

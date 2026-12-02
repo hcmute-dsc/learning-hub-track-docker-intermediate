@@ -2,7 +2,7 @@
 
 - Track [Docker và Compose cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics) trên Learning Hub: image, container, Dockerfile, multi-stage, Compose, `.env`, healthcheck, GHCR. Track nâng cao này xây tiếp trên đó.
 
-## Chương 1: Dockerfile kỹ hơn
+## Chương 1: Viết Dockerfile chuyên nghiệp
 
 - [Dockerfile reference](https://docs.docker.com/reference/dockerfile/): mọi lệnh, gồm `ARG`, `ENV`, `ENTRYPOINT`, `CMD`, dạng exec và dạng shell.
 - [Build variables](https://docs.docker.com/build/building/variables/): `ARG` và `ENV`, phạm vi của chúng.
@@ -12,7 +12,7 @@
 - [Optimize cache usage](https://docs.docker.com/build/cache/optimize/): cache mount và các cách giữ cache khác.
 - [docker init](https://docs.docker.com/reference/cli/docker/init/): sinh Dockerfile và compose.yaml mẫu.
 
-## Chương 2: Image nhỏ và an toàn
+## Chương 2: Tối ưu và bảo mật image
 
 - [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/): `--target`, stage dựa trên stage khác.
 - [Building best practices](https://docs.docker.com/build/building/best-practices/): chọn image nền, `USER`, ghim phiên bản.
@@ -21,7 +21,7 @@
 - [Trivy docs](https://trivy.dev/latest/docs/): quét image, lọc theo mức, dùng trong CI.
 - [Docker Scout](https://docs.docker.com/scout/): máy quét của Docker (cần tài khoản).
 
-## Chương 3: Compose cho lúc code
+## Chương 3: Compose cho môi trường phát triển
 
 - [Use Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) và [Compose Develop Specification](https://docs.docker.com/reference/compose-file/develop/): `develop.watch`, các action, `ignore`.
 - [Working with multiple Compose files](https://docs.docker.com/compose/how-tos/multiple-compose-files/): `include`, merge, override.
@@ -34,7 +34,7 @@
 - [node](https://hub.docker.com/_/node), [nginx](https://hub.docker.com/_/nginx), [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged), [alpine](https://hub.docker.com/_/alpine), [golang](https://hub.docker.com/_/golang), [postgres](https://hub.docker.com/_/postgres), [adminer](https://hub.docker.com/_/adminer), [aquasec/trivy](https://hub.docker.com/r/aquasec/trivy).
 - [Vite: Getting started](https://vite.dev/guide/): công cụ build front-end ở chương 2.
 
-## Chương 4–6: phát hành image, Docker bên dưới, dự án nâng cao
+## Chương 4–6: phát hành và phân phối image, bên trong Docker, dự án cuối khóa
 
 - [Multi-platform builds](https://docs.docker.com/build/building/multi-platform/): build một image cho nhiều CPU, giả lập và cross-compile (chương 4).
 - [Build drivers](https://docs.docker.com/build/builders/drivers/) và [containerd image store](https://docs.docker.com/desktop/features/containerd/): chuẩn bị builder build được nhiều nền tảng (chương 4).
@@ -43,7 +43,7 @@
 - [Docker Engine API](https://docs.docker.com/reference/api/engine/) và [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/): API của daemon và vì sao phải giữ socket cẩn thận (chương 5).
 - [Swarm mode overview](https://docs.docker.com/engine/swarm/) và [Kubernetes: Overview](https://kubernetes.io/docs/concepts/overview/): orchestration, đọc thêm sau chương 5.
 - [dockersamples/example-voting-app](https://github.com/dockersamples/example-voting-app): ứng dụng mẫu năm service của Docker, có sẵn file cho Compose, Swarm và Kubernetes (chương 5).
-- [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) và [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged): dùng trong dự án nâng cao (chương 6).
+- [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) và [nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged): dùng trong dự án cuối khóa (chương 6).
 
 ## Học tiếp
 
