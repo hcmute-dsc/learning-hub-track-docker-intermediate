@@ -4,7 +4,7 @@ Phát hành chương trình `hello-go` (track cơ bản, chương 3) thành **m�
 
 - Thư mục `hello-go` từ track cơ bản (chương 3, bài "Multi-stage build"). Chưa có thì tạo lại `go.mod` và `main.go` theo bài đó. Không cần cài Go.
 - Đã đăng nhập GHCR (`docker login ghcr.io -u <tên-github>`, dán PAT có quyền `write:packages`), như track cơ bản chương 7.
-- Nên đưa `hello-go` lên một repo GitHub riêng, hoặc vào repo dự án cuối của track cơ bản: dự án nâng cao ở chương 6 dùng lại nó.
+- Nên đưa `hello-go` lên một repo GitHub riêng, hoặc vào repo dự án cuối của track cơ bản: dự án cuối khóa ở chương 6 dùng lại nó.
 
 ## Các bước
 

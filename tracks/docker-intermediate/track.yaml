@@ -8,9 +8,9 @@
 uid: 01a2316b-7ec1-73a4-9b16-689ec8f1d225
 # Đường dẫn trên web: /tracks/<slug>. Trùng tên thư mục tracks/<slug>/ và tên repo learning-hub-track-<slug>.
 slug: docker-intermediate
-title: "Docker nâng cao: build tốt hơn, Compose cho dev, image an toàn"
+title: "Docker nâng cao"
 # 1–2 câu, hiện ở trang danh sách track
-summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dockerfile kỹ hơn, làm image nhỏ và an toàn, dùng Compose Watch khi code, phát hành image nhiều nền tảng và hiểu Docker bên dưới."
+summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dockerfile chuyên nghiệp, làm image nhỏ và an toàn, dùng Compose Watch khi code, phát hành image nhiều nền tảng và hiểu Docker bên dưới."
 language: vi
 # beginner | intermediate | advanced
 level: intermediate

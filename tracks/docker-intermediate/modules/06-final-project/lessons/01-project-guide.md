@@ -1,10 +1,10 @@
 ---
 uid: 01a2316f-3cf0-7979-8f07-aa81e7ed53f3
 slug: project-guide
-title: "Nâng cấp dự án của bạn"
+title: "Hướng dẫn dự án cuối khóa"
 estimatedMinutes: 20
 objectives:
-  - "Biết dự án nâng cao cần những gì: nâng cấp dự án cuối của track Docker cơ bản"
+  - "Biết dự án cuối khóa cần những gì: nâng cấp dự án cuối của track Docker cơ bản"
   - "Lập kế hoạch nâng cấp theo từng chương: Compose Watch, tách file, image an toàn, ghim digest"
   - "Tự kiểm tra trên bản clone mới và nộp qua pull request có review"
 prerequisites:
@@ -13,15 +13,15 @@ authors: [github:TienNHM]
 terms: [breaking change, definition of done]
 ---
 
-# Nâng cấp dự án của bạn
+# Hướng dẫn dự án cuối khóa
 
-Dự án nâng cao **không phải dự án mới**. Bạn lấy repo dự án cuối của track **Docker cơ bản** (trang web + Umami + Postgres, image trên GHCR) và nâng cấp nó bằng những gì đã học ở track này. Kết quả là một repo giống hệt cách một nhóm nhỏ làm việc thật: lúc code thì nhanh, lúc phát hành thì chắc chắn và an toàn.
+Dự án cuối khóa **không phải dự án mới**. Bạn lấy repo dự án cuối của track **Docker cơ bản** (trang web + Umami + Postgres, image trên GHCR) và nâng cấp nó bằng những gì đã học ở track này. Kết quả là một repo giống hệt cách một nhóm nhỏ làm việc thật: lúc code thì nhanh, lúc phát hành thì chắc chắn và an toàn.
 
 Chưa xong dự án cuối của track cơ bản? Làm nó trước: mentor chấm bài này bằng cách so với repo đó. Bài tập dự án ở chương này chỉ mở khi bạn đã xong bài thực hành phát hành `hello-go` (chương 4) và bài đọc hiểu `example-voting-app` (chương 5).
 
 ## 1. Trước và sau
 
-| | Dự án cuối track cơ bản | Dự án nâng cao | Học ở chương |
+| | Dự án cuối track cơ bản | Dự án cuối khóa | Học ở chương |
 | --- | --- | --- | --- |
 | Lúc code | Sửa file rồi `docker compose up -d --build` | `docker compose up --watch`: sửa là thấy | 3 `compose-dev` |
 | File Compose | Một `compose.yaml` dài | Umami + Postgres tách bằng `include`; công cụ phụ nằm trong `profiles` | 3 `compose-dev` |
@@ -55,7 +55,7 @@ Bạn không cần đặt tên y hệt. Cần là người đọc nhìn cây th�
 
 Làm trên nhánh `advanced` và commit sau **mỗi** bước. Bước nào hỏng thì quay lại commit trước, không phải làm lại từ đầu.
 
-**Bước 1. `web` không chạy bằng root.** Đổi image nền sang bản nginx chạy bằng user thường (chương 2, bài "Chạy không phải root, làm cho đúng"). Bản này nghe cổng **8080** bên trong thay vì 80:
+**Bước 1. `web` không chạy bằng root.** Đổi image nền sang bản nginx chạy bằng user thường (chương 2, bài "Chạy container không cần quyền root"). Bản này nghe cổng **8080** bên trong thay vì 80:
 
 ```dockerfile
 FROM nginxinc/nginx-unprivileged:1.30-alpine
@@ -137,7 +137,7 @@ Thêm: `docker logout ghcr.io` rồi `docker pull` hai image của bạn vẫn �
 
 ## 5. Nộp qua pull request
 
-Như track cơ bản (chương 8, bài "Nộp qua pull request"): mở PR từ nhánh `advanced` vào `main` của repo bạn, nhờ một bạn cùng track review, trả lời góp ý, rồi dán link PR vào ô nộp bài. Mentor chấm theo **rubric** trong bài tập "Dự án nâng cao": đọc nó **trước** khi làm.
+Như track cơ bản (chương 8, bài "Nộp qua pull request"): mở PR từ nhánh `advanced` vào `main` của repo bạn, nhờ một bạn cùng track review, trả lời góp ý, rồi dán link PR vào ô nộp bài. Mentor chấm theo **rubric** trong bài tập "Dự án cuối khóa": đọc nó **trước** khi làm.
 
 ## 6. Ngoài thực tế
 
@@ -156,6 +156,6 @@ Nguồn: [Docker docs: Compose Watch](https://docs.docker.com/compose/how-tos/fi
 
 ## Tóm tắt
 
-- Dự án nâng cao = dự án cuối track cơ bản, nâng cấp theo từng chương: Watch, tách file, image không root, Trivy, digest.
+- Dự án cuối khóa = dự án cuối track cơ bản, nâng cấp theo từng chương: Watch, tách file, image không root, Trivy, digest.
 - Đổi cổng bên trong là breaking change: phát hành `2.0.0`.
 - Tự kiểm tra trên bản clone mới theo definition of done, commit theo từng bước, nộp qua PR có review.

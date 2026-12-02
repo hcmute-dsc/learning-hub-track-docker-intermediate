@@ -1,6 +1,6 @@
 uid: 01a23170-108b-7461-a053-55d5a0ddbb74
 slug: dockerfile-deep
-title: "Dockerfile kỹ hơn"
+title: "Viết Dockerfile chuyên nghiệp"
 summary: "Phân biệt ARG và ENV, ENTRYPOINT và CMD, hiểu BuildKit, Buildx và builder, dùng cache mount để cài thư viện nhanh hơn, và đọc lại Dockerfile do docker init sinh ra."
 lessons:
   - 01-env-arg

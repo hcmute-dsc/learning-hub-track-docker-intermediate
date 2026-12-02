@@ -1,6 +1,6 @@
 uid: 01a2316f-3cf0-7230-974f-4856a9714a66
 slug: under-the-hood
-title: "Docker bên dưới và bức tranh lớn"
+title: "Bên trong Docker và orchestration"
 summary: "Thấy lệnh docker thật ra gọi một REST API của daemon, hiểu vì sao mở Docker socket cho container khác là nguy hiểm, biết orchestration là gì, rồi tự đọc hiểu một ứng dụng năm service của Docker."
 lessons:
   - 01-engine-api

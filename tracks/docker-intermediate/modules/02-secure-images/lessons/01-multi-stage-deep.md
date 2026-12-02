@@ -1,7 +1,7 @@
 ---
 uid: 01a23170-108c-77fa-986c-f60de677fab4
 slug: multi-stage-deep
-title: "Multi-stage kỹ hơn"
+title: "Multi-stage cho ứng dụng thực tế"
 estimatedMinutes: 25
 objectives:
   - "Viết multi-stage cho app front-end Vite: build bằng Node, chạy bằng nginx"
@@ -13,7 +13,7 @@ authors: [github:TienNHM]
 terms: [build target, Vite, distroless, scratch, slim]
 ---
 
-# Multi-stage kỹ hơn
+# Multi-stage cho ứng dụng thực tế
 
 Ở track cơ bản, bài [multi-stage](https://learn.hcmute-dsc.io.vn/tracks/docker-basics) build chương trình Go ở stage 1 rồi chỉ chép file chạy sang stage 2. Bài này dùng cùng ý cho một loại app rất hay gặp ở CLB: trang **front-end** (React, Vue…) build bằng Node nhưng **chạy không cần Node**.
 

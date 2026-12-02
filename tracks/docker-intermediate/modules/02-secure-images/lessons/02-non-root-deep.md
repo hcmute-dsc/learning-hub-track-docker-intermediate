@@ -1,7 +1,7 @@
 ---
 uid: 01a23170-108c-7d28-acd4-bda407c8fc02
 slug: non-root-deep
-title: "Chạy không phải root, làm cho đúng"
+title: "Chạy container không cần quyền root"
 estimatedMinutes: 20
 objectives:
   - "Giải thích attack surface và vì sao container mặc định chạy bằng root"
@@ -13,7 +13,7 @@ authors: [github:TienNHM]
 terms: [attack surface, UID, chown, unprivileged]
 ---
 
-# Chạy không phải root, làm cho đúng
+# Chạy container không cần quyền root
 
 Ở track cơ bản bạn đã có thói quen `RUN adduser …` + `USER app`. Bài này trả lời các câu tiếp theo: vì sao quan trọng, vì sao đổi `USER` hay làm app lỗi "Permission denied", và làm sao chạy nginx mà không cần root.
 

@@ -1,7 +1,7 @@
 ---
 uid: 01a23170-108d-757c-bffa-143a20be21f1
 slug: compose-debugging-deep
-title: "Gỡ lỗi Compose: các ca khó"
+title: "Gỡ lỗi Compose nâng cao"
 estimatedMinutes: 20
 objectives:
   - "Gỡ ca container healthy mà không vào được: sai cổng, app chỉ nghe 127.0.0.1"
@@ -13,7 +13,7 @@ authors: [github:TienNHM]
 terms: [start_period, loopback, bind address]
 ---
 
-# Gỡ lỗi Compose: các ca khó
+# Gỡ lỗi Compose nâng cao
 
 Track cơ bản đã đi qua trùng cổng, sai biến, crash loop. Bài này là các ca khó hơn: mọi thứ trông **ổn** (`healthy`) mà trình duyệt vẫn không vào được, và container `unhealthy` mà log app không báo gì.
 

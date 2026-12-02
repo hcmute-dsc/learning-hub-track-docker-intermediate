@@ -2,9 +2,9 @@
 
 ## Việc cần làm
 
-1. Trong repo `docker-intermediate-labs`, tạo `hello-vite` theo bài "Multi-stage kỹ hơn" (mục 2 và 3).
+1. Trong repo `docker-intermediate-labs`, tạo `hello-vite` theo bài "Multi-stage cho ứng dụng thực tế" (mục 2 và 3).
 2. Chạy test bằng `docker build --target test -t hello-vite:test .`. Làm test sai một lần (sửa chữ trong `greet.js`), thấy build thất bại, rồi sửa lại.
-3. Đổi stage cuối sang `nginxinc/nginx-unprivileged:1.30-alpine` như bài "Chạy không phải root, làm cho đúng" (mục 4). Build và chạy:
+3. Đổi stage cuối sang `nginxinc/nginx-unprivileged:1.30-alpine` như bài "Chạy container không cần quyền root" (mục 4). Build và chạy:
 
    ```bash
    docker build -t hello-vite:secure .
