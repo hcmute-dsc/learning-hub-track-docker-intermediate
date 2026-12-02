@@ -121,7 +121,7 @@ docker inspect --format "{{index .RepoDigests 0}}" nginx:1.30-alpine
 
 | Sai lầm | Đúng |
 | --- | --- |
-| Ghim digest rồi không bao giờ cập nhật: image cũ dần, tích lỗ hổng | Ghim **và** có người (hoặc bot) cập nhật đều đặn, xem mục 6 |
+| Ghim digest rồi không bao giờ cập nhật: image cũ dần, tích lỗ hổng | Ghim **và** có người (hoặc bot) cập nhật đều đặn, xem [mục 6](#6-ngoài-thực-tế) |
 | Ghim digest của manifest `linux/amd64` | Ghim digest của index (dòng `Digest:` trên cùng) |
 | Chép digest từ bài này vào file của bạn | Digest đổi khi image được build lại: tự chạy `imagetools inspect` |
 | Chỉ ghi `nginx@sha256:…`, không ghi tag | Ghi cả `nginx:1.30-alpine@sha256:…` để người đọc biết bản nào |
@@ -139,7 +139,7 @@ Bỏ bước ghim thì một ngày đẹp trời, máy chủ khởi động lạ
 | `manifest unknown` khi pull theo digest | Digest gõ sai, hoặc image đã bị xóa khỏi registry; chạy lại `imagetools inspect` |
 | `ERROR: … unauthorized` khi `imagetools inspect` image riêng tư | `docker login` registry đó trước (như track cơ bản, chương 7) |
 | `RepoDigests` rỗng (`[]`) | Image build trên máy, chưa từng push hay pull, nên chưa có digest trên registry |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Nguồn: [Docker docs: Image digests](https://docs.docker.com/dhi/core-concepts/digests/), [Multi-platform images](https://docs.docker.com/build/building/multi-platform/), [docker buildx imagetools inspect](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/).
 

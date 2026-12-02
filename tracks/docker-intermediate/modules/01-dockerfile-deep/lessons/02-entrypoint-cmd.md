@@ -77,11 +77,11 @@ flowchart LR
 
 `docker stop` gửi `SIGTERM` (*signal terminate*, xin tắt). App nhận được thì đóng kết nối, ghi nốt dữ liệu rồi thoát. Với dạng shell, tín hiệu đến `sh` chứ không đến app; hết 10 giây Docker gửi `SIGKILL` (giết ngay), app không kịp dọn dẹp. Vì vậy **`CMD` và `ENTRYPOINT` nên viết dạng exec**. Docker cũng cảnh báo `JSONArgsRecommended` khi build nếu bạn dùng dạng shell.
 
-Lưu ý thêm: Linux đối xử đặc biệt với PID 1, tín hiệu mà chương trình **không tự xử lý** sẽ bị bỏ qua. nginx, postgres đã xử lý sẵn. App Node tự viết thì thêm `process.on('SIGTERM', …)` (bài tập cuối chương có mẫu), hoặc chạy `docker run --init` (Compose: `init: true`) để Docker đặt một chương trình nhỏ làm PID 1 chuyển tiếp tín hiệu.
+Lưu ý thêm: Linux đối xử đặc biệt với PID 1, tín hiệu mà chương trình **không tự xử lý** sẽ bị bỏ qua. nginx, postgres đã xử lý sẵn. App Node tự viết thì thêm `process.on('SIGTERM', …)` ([bài tập cuối chương](../exercises/node-image-lab/statement.md) có mẫu), hoặc chạy `docker run --init` (Compose: `init: true`) để Docker đặt một chương trình nhỏ làm PID 1 chuyển tiếp tín hiệu.
 
 Dạng shell còn một bẫy: `ENTRYPOINT` dạng shell **bỏ qua `CMD` và mọi thứ gõ sau tên image**. Thử đổi dòng `ENTRYPOINT` của `greet` thành `ENTRYPOINT echo "Xin chào"`, build lại và chạy `docker run --rm greet An`: chỉ còn `Xin chào`.
 
-Cần biến môi trường trong lệnh (như bài trước) thì gọi shell **một cách rõ ràng** bằng dạng exec: `CMD ["sh", "-c", "echo $GREETING"]`.
+Cần biến môi trường trong lệnh (như [bài trước](01-env-arg.md)) thì gọi shell **một cách rõ ràng** bằng dạng exec: `CMD ["sh", "-c", "echo $GREETING"]`.
 
 ## 4. Kết hợp thế nào
 
@@ -121,7 +121,7 @@ Khi review Dockerfile, người ta hay hỏi hai câu: "`CMD` đã dạng exec c
 | `exec /usr/local/bin/docker-entrypoint.sh: no such file or directory` dù file có | Script lưu kiểu dòng Windows (CRLF). Trong VS Code, góc dưới phải bấm `CRLF` → chọn `LF`, lưu, build lại |
 | `permission denied` khi chạy script | Thiếu `--chmod=755` trong `COPY` |
 | `executable file not found in $PATH` | Sai tên chương trình trong mảng, hoặc image không có chương trình đó |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

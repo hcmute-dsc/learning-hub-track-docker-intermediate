@@ -57,7 +57,7 @@ Image **chỉ có trên máy bạn** (như `hello-go:single`) thì Trivy cần h
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL hello-go:single
 ```
 
-**Đọc hiểu:** `-v /var/run/docker.sock:/var/run/docker.sock` cho container nói chuyện với Docker daemon của máy bạn (chạy được cả trên Docker Desktop cho Windows). Đây là quyền rất lớn, chỉ cho công cụ bạn tin; chương 5 giải thích vì sao.
+**Đọc hiểu:** `-v /var/run/docker.sock:/var/run/docker.sock` cho container nói chuyện với Docker daemon của máy bạn (chạy được cả trên Docker Desktop cho Windows). Đây là quyền rất lớn, chỉ cho công cụ bạn tin; [chương 5](../../05-under-the-hood/lessons/01-engine-api.md#5-vì-sao-mở-socket-cho-container-khác-là-nguy-hiểm) giải thích vì sao.
 
 ## 3. Đọc báo cáo
 
@@ -97,7 +97,7 @@ Ba cách, từ dễ tới khó:
 
 1. **Build lại với image nền mới nhất của cùng tag**: `docker build --pull -t hello-go:multi .` (`--pull` bắt Docker tải lại `alpine:…` thay vì dùng bản cũ trên máy). Nhiều lỗ hổng đã được vá trong bản mới của cùng tag.
 2. **Nâng phiên bản**: ví dụ từ bản cũ `golang:1.25-alpine`, `alpine:3.22` lên bản track này dùng, `golang:1.27-alpine`, `alpine:3.24`. File chạy Go mang thư viện chuẩn của Go, nên Go cũ cũng bị báo lỗ hổng.
-3. **Đổi image nền**: sang distroless (bài 1) để bớt hẳn gói.
+3. **Đổi image nền**: sang distroless ([bài 1](01-multi-stage-deep.md#5-chọn-image-nền)) để bớt hẳn gói.
 
 Sửa xong thì **quét lại** và so số. Lỗ hổng `affected` (chưa có bản sửa) thì ghi lại, theo dõi, không phải lúc nào cũng xử lý được ngay. Thêm `--ignore-unfixed` để chỉ hiện những lỗ hổng sửa được.
 
@@ -132,7 +132,7 @@ CI thường chạy Trivy sau bước build với `--exit-code 1 --severity CRIT
 | `unable to find the specified image "hello-go:single"` | Image chỉ ở máy bạn: thêm `-v /var/run/docker.sock:/var/run/docker.sock`; hoặc build lại `hello-go` |
 | Lần đầu chạy lâu, tải nhiều | Đang tải cơ sở dữ liệu CVE; volume `trivy-cache` giữ lại cho lần sau |
 | `TOOMANYREQUESTS` khi tải cơ sở dữ liệu | Chờ vài phút rồi chạy lại |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

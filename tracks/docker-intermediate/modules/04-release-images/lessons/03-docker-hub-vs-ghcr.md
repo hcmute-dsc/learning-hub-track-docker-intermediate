@@ -35,7 +35,7 @@ Track cơ bản đưa image lên **GHCR** (GitHub Container Registry) và chỉ 
 
 ## 2. [Tùy chọn: tài khoản] Tạo access token Docker Hub
 
-Phần này cần tài khoản Docker Hub (miễn phí). Không muốn tạo tài khoản thì đọc để biết, rồi qua mục 4.
+Phần này cần tài khoản Docker Hub (miễn phí). Không muốn tạo tài khoản thì đọc để biết, rồi qua [mục 4](#4-chọn-image-nền-tin-ai).
 
 **Access token** (*mã truy cập*) là chuỗi bí mật dùng thay mật khẩu khi đăng nhập từ dòng lệnh, giống PAT của GitHub: có quyền giới hạn, có hạn dùng, lộ thì thu hồi.
 
@@ -54,7 +54,7 @@ docker login -u ten-ban
 
 ## 3. [Tùy chọn: tài khoản] Push cùng một image lên hai nơi
 
-Cách gọn nhất: thêm tag thứ hai ngay lúc build nhiều nền tảng ở bài trước.
+Cách gọn nhất: thêm tag thứ hai ngay lúc build nhiều nền tảng ở [bài trước](02-multi-platform.md#4-build-và-push-hai-nền-tảng-trong-một-lệnh).
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/ten-ban/hello-go:1.0.1 -t ten-ban/hello-go:1.0.1 --push .
@@ -87,7 +87,7 @@ Trước khi dùng image không có huy hiệu, kiểm tra ít nhất:
 
 - có link tới **mã nguồn và Dockerfile** không, và Dockerfile làm gì;
 - lần cập nhật cuối: hai năm chưa cập nhật nghĩa là hai năm chưa vá lỗ hổng;
-- quét bằng Trivy như chương 2 (`secure-images`, bài "Quét lỗ hổng image").
+- quét bằng Trivy như chương 2 (`secure-images`, bài ["Quét lỗ hổng image"](../../02-secure-images/lessons/03-image-scanning.md)).
 
 Cẩn thận **typosquatting** (*chiếm tên gõ nhầm*): kẻ xấu đặt tên image gần giống image nổi tiếng, như `ngnix` thay vì `nginx`, chờ người gõ nhầm. Chép tên image từ trang chính thức, đừng gõ theo trí nhớ.
 
@@ -110,7 +110,7 @@ Dự án mã nguồn mở hay phát hành **cả hai** nơi; CI push bằng toke
 | `unauthorized: incorrect username or password` | Dán token chưa đủ hoặc token hết hạn; tạo token mới |
 | `denied: requested access to the resource is denied` | Namespace sai (`ten-ban` phải là Docker ID của bạn), hoặc token chỉ có quyền Read |
 | `toomanyrequests: You have reached your pull rate limit` | Đăng nhập Docker Hub rồi pull lại, hoặc chờ vài giờ |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). **Che token** trước khi gửi |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)). **Che token** trước khi gửi |
 
 Nguồn: [Docker docs: Personal access tokens](https://docs.docker.com/security/access-tokens/), [Docker Hub usage and limits](https://docs.docker.com/docker-hub/usage/), [Trusted content](https://docs.docker.com/docker-hub/image-library/trusted-content/), [GitHub: Working with the Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
 

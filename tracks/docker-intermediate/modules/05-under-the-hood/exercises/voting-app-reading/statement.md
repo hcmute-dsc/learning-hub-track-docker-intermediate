@@ -44,8 +44,8 @@ Cần khoảng **2 GB RAM trống** và vài GB ổ đĩa. Lần đầu build t�
 5. Service nào chờ service nào bằng `condition: service_healthy`?
 6. Dữ liệu bình chọn cuối cùng nằm ở đâu? `docker compose down -v` xóa gì?
 7. `vote` mở cổng 8080, `result` mở 8081 và `127.0.0.1:9229`. Cổng 9229 để làm gì, và vì sao chỉ mở trên `127.0.0.1`?
-8. Tìm một chỗ dùng kiến thức chương 4 (`BUILDPLATFORM`, `TARGETARCH`), và một chỗ chọn **build target** (một stage cụ thể của Dockerfile).
-9. Nếu đưa ứng dụng này lên nhiều máy, file nào trong repo bạn sẽ đọc tiếp? (bài "Orchestration là gì")
+8. Tìm một chỗ dùng kiến thức [chương 4](../../../04-release-images/lessons/02-multi-platform.md#5-cross-compile-với-buildplatform-và-targetarch) (`BUILDPLATFORM`, `TARGETARCH`), và một chỗ chọn **build target** (một stage cụ thể của Dockerfile).
+9. Nếu đưa ứng dụng này lên nhiều máy, file nào trong repo bạn sẽ đọc tiếp? (bài ["Orchestration là gì"](../../lessons/02-orchestration.md))
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -59,7 +59,7 @@ Cần khoảng **2 GB RAM trống** và vài GB ổ đĩa. Lần đầu build t�
 5. `vote` chờ `redis`; `result` chờ `db`; `worker` chờ cả `redis` và `db`; `seed` chờ `vote`.
 6. Luồng: `vote` → `redis` (hàng đợi) → `worker` → `db` (Postgres) → `result` đọc và hiển thị. Dữ liệu cuối cùng nằm trong named volume `db-data` gắn vào `/var/lib/postgresql/data`. `down -v` xóa volume đó, nên mất mọi phiếu.
 7. 9229 là cổng **debugger** của Node.js (`nodemon --inspect=0.0.0.0`), để gắn trình gỡ lỗi từ VS Code. Mở trên `127.0.0.1` để chỉ chính máy bạn vào được: debugger chạy được code tùy ý, không được để máy khác trong mạng truy cập.
-8. `worker/Dockerfile`: `FROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:7.0 AS build`, rồi `dotnet restore -a $TARGETARCH`, đúng kiểu cross-compile của chương 4. `docker-compose.yml`: service `vote` có `build: target: dev`, chọn stage `dev` (có tự tải lại code) thay vì stage `final` dùng `gunicorn`.
+8. `worker/Dockerfile`: `FROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:7.0 AS build`, rồi `dotnet restore -a $TARGETARCH`, đúng kiểu cross-compile của [chương 4](../../../04-release-images/lessons/02-multi-platform.md#5-cross-compile-với-buildplatform-và-targetarch). `docker-compose.yml`: service `vote` có `build: target: dev`, chọn stage `dev` (có tự tải lại code) thay vì stage `final` dùng `gunicorn`.
 9. `docker-stack.yml` (Swarm, có `deploy: replicas: 2`) và thư mục `k8s-specifications/` (Kubernetes). README hướng dẫn cả hai.
 
 Đọc đáp án vẫn chưa hiểu? Nhắn mentor, đừng chỉ hỏi AI.
@@ -73,6 +73,6 @@ Cần khoảng **2 GB RAM trống** và vài GB ổ đĩa. Lần đầu build t�
 - Build rất lâu hoặc máy treo: thiếu RAM. Đóng bớt ứng dụng; trong Docker Desktop, Settings → Resources, cho Docker ít nhất 4 GB.
 - `--wait` báo `container … is unhealthy`: xem `docker compose logs <tên-service>`, rồi `docker inspect --format "{{json .State.Health}}" <tên-container>` để đọc lịch sử healthcheck.
 - Bình chọn mà trang 8081 không đổi: xem `docker compose logs worker`; worker phải in dòng xử lý phiếu.
-- Vẫn kẹt: nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu").
+- Vẫn kẹt: nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../../docs/setup.md#6-hỏi-ở-đâu)).
 
 </details>

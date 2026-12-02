@@ -32,7 +32,7 @@ docker buildx version
 docker buildx ls
 ```
 
-**Đọc hiểu:** `docker buildx ls` (*list*) liệt kê các builder. Trên Docker Desktop thường thấy builder `desktop-linux` (hoặc `default`) dùng driver `docker`, và dấu `*` đánh dấu builder đang dùng. Chương 4 sẽ tạo builder riêng để build nhiều nền tảng.
+**Đọc hiểu:** `docker buildx ls` (*list*) liệt kê các builder. Trên Docker Desktop thường thấy builder `desktop-linux` (hoặc `default`) dùng driver `docker`, và dấu `*` đánh dấu builder đang dùng. [Chương 4](../../04-release-images/lessons/02-multi-platform.md#3-chuẩn-bị-builder) sẽ tạo builder riêng để build nhiều nền tảng.
 
 ## 2. Chuẩn bị app Node
 
@@ -67,7 +67,7 @@ const server = app.listen(port, host, () => console.log(`Đang lắng nghe ở $
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
 ```
 
-**Đọc hiểu:** web server nhỏ dùng thư viện `express`. Cổng và địa chỉ nghe đọc từ biến môi trường `PORT`, `HOST` (không có thì dùng `3000` và `0.0.0.0`), nên đổi được lúc chạy bằng `docker run -e PORT=4000`. Đường `/health` để healthcheck (chương 3). Dòng cuối tắt gọn khi nhận `SIGTERM` (bài trước).
+**Đọc hiểu:** web server nhỏ dùng thư viện `express`. Cổng và địa chỉ nghe đọc từ biến môi trường `PORT`, `HOST` (không có thì dùng `3000` và `0.0.0.0`), nên đổi được lúc chạy bằng `docker run -e PORT=4000`. Đường `/health` để healthcheck ([chương 3](../../03-compose-dev/lessons/03-compose-debugging-deep.md)). Dòng cuối tắt gọn khi nhận `SIGTERM` ([bài trước](02-entrypoint-cmd.md#3-dạng-exec-và-dạng-shell)).
 
 Tạo file khóa phiên bản `package-lock.json` bằng một container Node:
 
@@ -110,11 +110,11 @@ CMD ["node", "src/server.js"]
 **Đọc hiểu:**
 
 - `# syntax=docker/dockerfile:1`: dòng đặc biệt ở **đầu file**, bảo BuildKit dùng bản cú pháp Dockerfile 1.x mới nhất, có đủ `--mount`.
-- `ARG`/`ENV` như bài 1: ghi phiên bản vào image.
+- `ARG`/`ENV` như [bài 1](01-env-arg.md): ghi phiên bản vào image.
 - `COPY package.json package-lock.json ./` trước, `COPY src` sau: sửa code không làm cài lại thư viện (layer cache).
 - `RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev`: `ci` (*clean install*) cài đúng phiên bản trong file lock; `--omit=dev` bỏ thư viện chỉ dùng lúc phát triển. Thư mục `/root/.npm` là cache mount: **không** vào image.
 - `USER node`: image Node có sẵn user `node`, không cần tạo.
-- `CMD` dạng exec (bài 2).
+- `CMD` dạng exec ([bài 2](02-entrypoint-cmd.md#3-dạng-exec-và-dạng-shell)).
 
 ```powershell os=windows
 docker build --build-arg APP_VERSION=1.0.0 -t hello-node:1.0.0 .
@@ -156,7 +156,7 @@ Thư mục cache của các công cụ khác: pip `/root/.cache/pip`, Go `/go/pk
 Chép `package.json`, `package-lock.json` và `src/` sang thư mục mới `hello-node-init`, đứng trong đó và chạy `docker init`. Chọn **Node**, cổng **3000**, lệnh chạy `node src/server.js`. Rồi đọc Dockerfile sinh ra với bốn câu hỏi:
 
 1. Image nền đúng phiên bản bạn muốn chưa?
-2. `CMD` dạng exec chưa? Nếu là `CMD npm start` thì đổi thành `CMD ["node", "src/server.js"]` (bài 2).
+2. `CMD` dạng exec chưa? Nếu là `CMD npm start` thì đổi thành `CMD ["node", "src/server.js"]` ([bài 2](02-entrypoint-cmd.md#3-dạng-exec-và-dạng-shell)).
 3. `.dockerignore` có bỏ `.env` và `node_modules` chưa?
 4. Có `USER` không phải root chưa?
 
@@ -178,12 +178,12 @@ Trong CI, mỗi lần build thường chạy trên máy mới nên cache mount m
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `npm ci` báo thiếu `package-lock.json` | Chạy lại lệnh tạo file lock ở mục 2, trong đúng thư mục |
-| `the --mount option requires BuildKit` | Docker quá cũ; cập nhật theo tab **Cài đặt** |
-| Git Bash báo đường dẫn lạ khi `-v "${PWD}:/app"` | Dùng PowerShell (tab **Cài đặt**) |
+| `npm ci` báo thiếu `package-lock.json` | Chạy lại lệnh tạo file lock ở [mục 2](#2-chuẩn-bị-app-node), trong đúng thư mục |
+| `the --mount option requires BuildKit` | Docker quá cũ; cập nhật theo tab [**Chuẩn bị máy**](../../../docs/setup.md#2-cài-hoặc-cập-nhật-docker) |
+| Git Bash báo đường dẫn lạ khi `-v "${PWD}:/app"` | Dùng PowerShell (tab [**Chuẩn bị máy**](../../../docs/setup.md#1-chuẩn-bị-chung)) |
 | Linux: không sửa được `package-lock.json` (`Permission denied`) | File do container tạo thuộc root: `sudo chown $USER package.json package-lock.json` |
-| `docker: 'init' is not a docker command` | Máy không có Docker Desktop; bỏ qua mục 4 |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `docker: 'init' is not a docker command` | Máy không có Docker Desktop; bỏ qua [mục 4](#4-docker-init-đọc-đừng-chép-mù) |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Dọn dẹp: `docker rm -f hello-node`.
 

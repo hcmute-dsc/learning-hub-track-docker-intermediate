@@ -106,7 +106,7 @@ Trên macOS mà báo không tìm thấy file thì dùng `--unix-socket "$HOME/.d
 
 - `--unix-socket <đường dẫn>`: curl gửi yêu cầu HTTP qua socket thay vì qua mạng. `http://localhost` chỉ để đủ cú pháp URL, không có web server nào ở `localhost`.
 - `/containers/json` là endpoint "liệt kê container đang chạy", giống `docker ps`. Thêm `?all=true` để giống `docker ps -a`.
-- Bản Windows: `-v /var/run/docker.sock:/var/run/docker.sock` gắn socket của daemon (bên trong máy ảo Linux của Docker Desktop) vào container curl; `--user root` vì socket chỉ cho root dùng. Hãy nhớ hai cờ này: mục 5 nói vì sao chúng nguy hiểm.
+- Bản Windows: `-v /var/run/docker.sock:/var/run/docker.sock` gắn socket của daemon (bên trong máy ảo Linux của Docker Desktop) vào container curl; `--user root` vì socket chỉ cho root dùng. Hãy nhớ hai cờ này: [mục 5](#5-vì-sao-mở-socket-cho-container-khác-là-nguy-hiểm) nói vì sao chúng nguy hiểm.
 
 Kết quả là **JSON** (một dòng dài, rút gọn ở đây):
 
@@ -122,7 +122,7 @@ Dọn: `docker rm -f api-demo`.
 
 ## 5. Vì sao mở socket cho container khác là nguy hiểm
 
-Ở mục 4, container curl được gắn socket, và nó làm được **mọi thứ** CLI làm được. Kể cả tạo container mới gắn cả ổ đĩa của máy chủ vào, rồi đọc, sửa bất kỳ file nào với quyền root. Vì vậy: **ai dùng được Docker socket thì coi như có quyền root trên máy đó.**
+Ở [mục 4](#4-tự-gọi-api-bằng-curl-chỉ-đọc), container curl được gắn socket, và nó làm được **mọi thứ** CLI làm được. Kể cả tạo container mới gắn cả ổ đĩa của máy chủ vào, rồi đọc, sửa bất kỳ file nào với quyền root. Vì vậy: **ai dùng được Docker socket thì coi như có quyền root trên máy đó.**
 
 | Hiểu lầm | Sự thật |
 | --- | --- |
@@ -130,13 +130,13 @@ Dọn: `docker rm -f api-demo`.
 | "Container chạy user thường thì không sao" | Chỉ cần đọc, ghi được socket là ra lệnh được cho daemon |
 | "Mở cổng `tcp://localhost:2375` cho tiện" | API không cần mật khẩu: chương trình nào trên máy (hoặc trên mạng, nếu mở ra ngoài) cũng điều khiển được Docker |
 
-Một số công cụ thật sự cần socket: Trivy ở chương 2 (để quét image trên máy), Traefik (đọc container để tự định tuyến), Portainer (giao diện quản lý). Dùng chúng thì chọn image chính thức, ghim phiên bản (chương 4), và cân nhắc một **socket proxy** chỉ cho phép vài endpoint chỉ đọc.
+Một số công cụ thật sự cần socket: Trivy ở [chương 2](../../02-secure-images/lessons/03-image-scanning.md#2-chạy-trivy-bằng-docker) (để quét image trên máy), Traefik (đọc container để tự định tuyến), Portainer (giao diện quản lý). Dùng chúng thì chọn image chính thức, ghim phiên bản ([chương 4](../../04-release-images/lessons/01-digest-and-pinning.md)), và cân nhắc một **socket proxy** chỉ cho phép vài endpoint chỉ đọc.
 
 ## 6. Sai lầm thường gặp
 
 | Sai lầm | Đúng |
 | --- | --- |
-| Gõ `curl` trong PowerShell 5.1 | Gõ `curl.exe`; nhưng với Docker API trên Windows thì dùng cách container ở mục 4 |
+| Gõ `curl` trong PowerShell 5.1 | Gõ `curl.exe`; nhưng với Docker API trên Windows thì dùng cách container ở [mục 4](#4-tự-gọi-api-bằng-curl-chỉ-đọc) |
 | Chép `-v /var/run/docker.sock:…` từ README lạ mà không nghĩ | Hỏi: công cụ này có thật cần điều khiển Docker không? Nó từ đâu? |
 | Bật "Expose daemon on tcp://localhost:2375 without TLS" trong Docker Desktop | Để tắt; dùng context hoặc SSH nếu cần điều khiển từ xa |
 
@@ -151,7 +151,7 @@ Một số công cụ thật sự cần socket: Trivy ở chương 2 (để qué
 | `curl: (7) Couldn't connect to server` | Sai đường dẫn socket: xem `docker context ls`; macOS thử `~/.docker/run/docker.sock` |
 | `Permission denied` trên Linux | Thêm `sudo`, hoặc thêm user vào nhóm `docker` (nhớ: nhóm này tương đương root) |
 | `failed to connect to the docker API` | Docker Desktop chưa chạy: mở Docker Desktop, chờ biểu tượng chuyển sang "running" |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Nguồn: [Docker docs: Engine API](https://docs.docker.com/reference/api/engine/), [Develop with Docker Engine SDKs](https://docs.docker.com/reference/api/engine/sdk/), [Docker contexts](https://docs.docker.com/engine/manage-resources/contexts/), [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/).
 

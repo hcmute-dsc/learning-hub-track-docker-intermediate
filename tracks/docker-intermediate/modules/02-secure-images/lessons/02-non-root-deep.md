@@ -148,7 +148,7 @@ Nhiều công ty có quy định: image lên môi trường thật **phải** kh
 | `Permission denied` khi app ghi file | `ls -l` xem chủ file; `COPY --chown` cho thư mục cần ghi |
 | `unable to find user app` | Tạo user trước dòng `USER` |
 | Trang không mở được sau khi đổi sang unprivileged | Kiểm tra `-p 8080:8080` (cổng trong container là 8080) |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 Dọn dẹp: `docker rm -f web`.
 

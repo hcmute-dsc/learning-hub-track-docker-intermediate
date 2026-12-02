@@ -99,7 +99,7 @@ Không thấy ở cả hai nơi thì `docker compose config` cảnh báo `The "P
 
 ## 2. override: thêm phần chỉ dùng lúc code
 
-Khối `develop.watch` của bài trước chỉ dùng lúc code. Chuyển nó sang `compose.override.yaml`:
+Khối `develop.watch` của [bài trước](01-compose-watch.md#3-viết-khối-developwatch) chỉ dùng lúc code. Chuyển nó sang `compose.override.yaml`:
 
 ```yaml
 services:
@@ -159,7 +159,7 @@ docker compose up -d
 docker compose --profile tools up -d
 ```
 
-**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Adminer nghe cổng 8080 bên trong; trên máy ta mở ra **8090** vì 8080 và 8081 đã dành cho `web` và `hello` ở dự án cuối của track cơ bản, và bạn sẽ thêm adminer vào chính dự án đó ở chương 6. Mở `http://localhost:8090`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
+**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Adminer nghe cổng 8080 bên trong; trên máy ta mở ra **8090** vì 8080 và 8081 đã dành cho `web` và `hello` ở dự án cuối của track cơ bản, và bạn sẽ thêm adminer vào chính dự án đó ở [chương 6](../../06-final-project/lessons/01-project-guide.md). Mở `http://localhost:8090`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
 
 ## 4. Kiểm tra kết quả gộp
 
@@ -193,7 +193,7 @@ Repo nhiều người làm thường có: `compose.yaml` (phần chung, ai cũng
 | `include` báo không tìm thấy file | Đường dẫn tính từ thư mục `compose.yaml` chính; kiểm tra tên thư mục |
 | Compose báo trùng (*conflict*) tên service khi `include` | Hai file cùng định nghĩa một service; đổi tên một bên |
 | `Bind for 0.0.0.0:3000 failed: port is already allocated` | Umami và `web` cùng cổng 3000 trên máy; Umami dùng `3001:3000` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#6-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 
