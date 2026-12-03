@@ -1,6 +1,6 @@
 Làm lại app `hello-node` của bài ["BuildKit, Buildx, builder và cache mount"](../../lessons/03-build-cache-tools.md), rồi kiểm tra từng điều chương 1 đã dạy. Đánh dấu từng mục khi xong.
 
-Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở [chương 2](../../../02-secure-images/lessons/01-multi-stage-deep.md), [chương 3](../../../03-compose-dev/lessons/01-compose-watch.md) và [dự án cuối track](../../../06-final-project/lessons/01-project-guide.md).
+Repo `docker-intermediate-labs` bạn tạo ở bài này sẽ dùng tiếp ở [chương 2](../../../02-secure-images/lessons/01-multi-stage-deep.md), [chương 3](../../../03-compose-dev/lessons/01-compose-watch.md) và [dự án cuối track](../../../04-final-project/lessons/01-project-guide.md).
 
 ## Việc cần làm
 

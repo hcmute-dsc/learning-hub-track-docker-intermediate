@@ -1,8 +1,0 @@
-uid: 01a2316f-3cf0-76b6-a98f-fcfc7de885b7
-slug: final-project
-title: "Dự án cuối khóa"
-summary: "Nâng cấp dự án cuối của track Docker cơ bản bằng những gì đã học: Compose Watch, tách file compose, image multi-stage không chạy bằng root, quét bằng Trivy, ghim digest. Nộp qua pull request, có review của bạn khác, mentor chấm theo rubric."
-lessons:
-  - 01-project-guide
-exercises:
-  - final-project

@@ -10,19 +10,18 @@ uid: 01a2316b-7ec1-73a4-9b16-689ec8f1d225
 slug: docker-intermediate
 title: "Docker nâng cao"
 # 1–2 câu, hiện ở trang danh sách track
-summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dockerfile chuyên nghiệp, làm image nhỏ và an toàn, dùng Compose Watch khi code, phát hành image nhiều nền tảng và hiểu Docker bên dưới."
+summary: "Dành cho người đã xong Docker và Compose cơ bản: viết Dockerfile chuyên nghiệp, làm image nhỏ và an toàn, quét lỗ hổng, dùng Compose Watch khi code, rồi nâng cấp dự án cuối của track cơ bản."
 language: vi
 # beginner | intermediate | advanced
 level: intermediate
-estimatedHours: 18
+estimatedHours: 12
 tags: [docker, compose, devops]
 # Học xong track, người học làm được gì (2–5 ý, bắt đầu bằng động từ)
 outcomes:
   - "Viết Dockerfile dùng đúng ENV, ARG, ENTRYPOINT, CMD và cache mount"
   - "Làm image multi-stage, không chạy bằng root và quét lỗ hổng bằng Trivy"
   - "Dùng Compose Watch, include và profiles cho môi trường lúc code"
-  - "Phát hành image có digest, nhiều nền tảng, trên GHCR hoặc Docker Hub"
-  - "Giải thích Docker Engine API và orchestration ở mức khái niệm"
+  - "Nâng cấp một stack Compose thật và nộp qua pull request có review"
 # Người duyệt nội dung của track, dạng github:<tên>. Phải khớp với CODEOWNERS.
 maintainers: [github:TienNHM]
 license: CC-BY-SA-4.0
@@ -37,6 +36,4 @@ modules:
   - 01-dockerfile-deep
   - 02-secure-images
   - 03-compose-dev
-  - 04-release-images
-  - 05-under-the-hood
-  - 06-final-project
+  - 04-final-project

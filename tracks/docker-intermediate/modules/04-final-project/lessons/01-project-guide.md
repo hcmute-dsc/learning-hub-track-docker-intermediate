@@ -5,10 +5,10 @@ title: "Hướng dẫn dự án cuối khóa"
 estimatedMinutes: 20
 objectives:
   - "Biết dự án cuối khóa cần những gì: nâng cấp dự án cuối của track Docker cơ bản"
-  - "Lập kế hoạch nâng cấp theo từng chương: Compose Watch, tách file, image an toàn, ghim digest"
+  - "Lập kế hoạch nâng cấp theo từng chương: Compose Watch, tách file, image an toàn, phát hành 2.0.0"
   - "Tự kiểm tra trên bản clone mới và nộp qua pull request có review"
 prerequisites:
-  - docker-intermediate/under-the-hood/orchestration
+  - docker-intermediate/compose-dev/compose-debugging-deep
 authors: [github:TienNHM]
 terms: [breaking change, definition of done]
 ---
@@ -17,7 +17,7 @@ terms: [breaking change, definition of done]
 
 Dự án cuối khóa **không phải dự án mới**. Bạn lấy repo dự án cuối của track **Docker cơ bản** (trang web + Umami + Postgres, image trên GHCR) và nâng cấp nó bằng những gì đã học ở track này. Kết quả là một repo giống hệt cách một nhóm nhỏ làm việc thật: lúc code thì nhanh, lúc phát hành thì chắc chắn và an toàn.
 
-Chưa xong dự án cuối của track cơ bản? Làm nó trước: mentor chấm bài này bằng cách so với repo đó. Bài tập dự án ở chương này chỉ mở khi bạn đã xong [bài thực hành phát hành `hello-go`](../../04-release-images/exercises/release-lab/statement.md) (chương 4) và [bài đọc hiểu `example-voting-app`](../../05-under-the-hood/exercises/voting-app-reading/statement.md) (chương 5).
+Chưa xong dự án cuối của track cơ bản? Làm nó trước: mentor chấm bài này bằng cách so với repo đó. Bài tập dự án ở chương này chỉ mở khi bạn đã xong bài thực hành của [chương 2](../../02-secure-images/exercises/secure-image-lab/statement.md) và [chương 3](../../03-compose-dev/exercises/compose-dev-lab/statement.md).
 
 ## 1. Trước và sau
 
@@ -27,8 +27,7 @@ Chưa xong dự án cuối của track cơ bản? Làm nó trước: mentor ch�
 | File Compose | Một `compose.yaml` dài | Umami + Postgres tách bằng `include`; công cụ phụ nằm trong `profiles` | 3 `compose-dev` |
 | Image tự build | `web` chạy nginx bằng root; `hello` là điểm cộng | `web` và `hello` đều **không chạy bằng root**; `hello` multi-stage là bắt buộc | 1 `dockerfile-deep`, 2 `secure-images` |
 | Lỗ hổng | Chưa kiểm tra | Trivy không còn lỗ hổng **CRITICAL** trong image tự build | 2 `secure-images` |
-| Image của người khác | Tag cụ thể (`postgres:18-alpine`) | Tag **và** digest của index | 4 `release-images` |
-| Phát hành | `my-site` trên GHCR, tag semver | `my-site` và `hello-go` trên GHCR, tag semver | 4 `release-images` |
+| Phát hành | `my-site` trên GHCR, tag semver | `my-site` và `hello-go` trên GHCR, tag semver; đổi cổng là `2.0.0` | track cơ bản, chương 7 |
 
 ## 2. Hình dạng repo sau khi nâng cấp
 
@@ -41,7 +40,7 @@ my-site/
 │   ├── Dockerfile
 │   └── site/             # index.html, style.css…
 ├── hello-go/
-│   ├── Dockerfile        # multi-stage, cross-compile
+│   ├── Dockerfile        # multi-stage, không root
 │   ├── go.mod
 │   └── main.go
 ├── .env.example
@@ -92,15 +91,13 @@ services:
 
 **Bước 3. Tách file.** Chuyển `umami` và `db` sang `umami/compose.yaml`, gọi bằng `include`; thêm một công cụ xem database (ví dụ `adminer`) với `profiles: [tools]` và cổng `"8090:8080"` (chương 3, bài ["Tách compose.yaml"](../../03-compose-dev/lessons/02-split-compose.md); 8080 và 8081 đã dành cho `web` và `hello`). Nếu `umami/compose.yaml` vẫn dùng `${POSTGRES_PASSWORD}` và `env_file: .env`, đọc lại mục ["Biến `${…}` trong file được include"](../../03-compose-dev/lessons/02-split-compose.md#1-include-gom-nhiều-file-thành-một-ứng-dụng) của bài đó: `${…}` vẫn lấy được từ `.env` gốc, còn `env_file: .env` phải đổi thành `../.env`. Kiểm tra bằng `docker compose config`: không có cảnh báo biến chưa đặt.
 
-**Bước 4. `hello` an toàn.** Dockerfile multi-stage, `USER` không phải root, cross-compile như [chương 4](../../04-release-images/lessons/02-multi-platform.md#5-cross-compile-với-buildplatform-và-targetarch). Kiểm tra: `docker compose exec hello whoami` **không** in `root`.
+**Bước 4. `hello` an toàn.** Dockerfile multi-stage, `USER` không phải root, như bài ["Multi-stage cho ứng dụng thực tế"](../../02-secure-images/lessons/01-multi-stage-deep.md) ở chương 2. Kiểm tra: `docker compose exec hello whoami` **không** in `root`.
 
 **Bước 5. Quét.** Quét **mọi image bạn tự build** bằng Trivy, đúng lệnh của chương 2 (bài ["Quét lỗ hổng image"](../../02-secure-images/lessons/03-image-scanning.md#2-chạy-trivy-bằng-docker)), chỉ đổi tên image cuối lệnh, ví dụ `… aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL my-site-web`. Compose tự đặt tên image là `<tên project>-<tên service>`, và tên project mặc định là **tên thư mục** chứa `compose.yaml`: repo ở thư mục `my-site` thì ra `my-site-web`, `my-site-hello`; bản clone ở thư mục `kiem-tra` ([mục 4](#4-tự-kiểm-tra-trước-khi-nộp)) thì ra `kiem-tra-web`. Xem đúng tên trên máy bạn bằng `docker compose images`. Còn CRITICAL thì đổi image nền hoặc nâng phiên bản, rồi quét lại. Dán phần tóm tắt kết quả vào mô tả PR.
 
-**Bước 6. Ghim digest.** Với mọi image bạn **không** tự build (`umami`, `postgres`, `adminer`), đọc digest của index bằng `docker buildx imagetools inspect` và ghi dạng `tên:tag@sha256:…` (chương 4, bài ["Digest và ghim phiên bản"](../../04-release-images/lessons/01-digest-and-pinning.md#2-một-tag-nhiều-image-image-index)).
+**Bước 6. Phát hành.** Push `my-site:2.0.0` và `hello-go` (tag semver) lên GHCR, package public.
 
-**Bước 7. Phát hành.** Push `my-site:2.0.0` và `hello-go` (tag semver) lên GHCR, package public. **[Tùy chọn: máy mạnh]** Push bản nhiều nền tảng `linux/amd64,linux/arm64` (chương 4, bài ["Một image cho nhiều loại CPU"](../../04-release-images/lessons/02-multi-platform.md#4-build-và-push-hai-nền-tảng-trong-một-lệnh)); với `hello-go` cross-compile thì máy thường cũng nhanh.
-
-**Bước 8. README.** Thêm hai mục: **Lúc code** (lệnh `up --watch`, sửa file nào thì thấy gì, cách bật profile `tools`) và **Image** (bảng image, tag, digest đã ghim, kết quả Trivy ngắn gọn).
+**Bước 7. README.** Thêm hai mục: **Lúc code** (lệnh `up --watch`, sửa file nào thì thấy gì, cách bật profile `tools`) và **Image** (bảng image, tag, kết quả Trivy ngắn gọn).
 
 ```mermaid
 flowchart LR
@@ -108,7 +105,7 @@ flowchart LR
   W --> S["tách file:<br/>include + profiles"]
   S --> H["hello multi-stage,<br/>không root"]
   H --> T["Trivy:<br/>không CRITICAL"]
-  T --> P["ghim digest,<br/>push GHCR"]
+  T --> P["push GHCR<br/>bản 2.0.0"]
   P --> PR["pull request<br/>+ review"]
 ```
 
@@ -152,7 +149,7 @@ Như track cơ bản (chương 8, bài "Nộp qua pull request"): mở PR từ n
 
 ## 6. Ngoài thực tế
 
-Ở công ty, nâng cấp kiểu này hiếm khi làm trong một PR khổng lồ. Mỗi bước ở [mục 3](#3-các-bước-gợi-ý) thường là một PR riêng, nhỏ, dễ review: "đổi nginx sang unprivileged", "thêm Compose Watch", "ghim digest". Bạn được phép nộp một PR, nhưng commit theo từng bước giúp người review đọc từng phần, và giúp chính bạn tìm lại chỗ làm hỏng.
+Ở công ty, nâng cấp kiểu này hiếm khi làm trong một PR khổng lồ. Mỗi bước ở [mục 3](#3-các-bước-gợi-ý) thường là một PR riêng, nhỏ, dễ review: "đổi nginx sang unprivileged", "thêm Compose Watch", "quét bằng Trivy". Bạn được phép nộp một PR, nhưng commit theo từng bước giúp người review đọc từng phần, và giúp chính bạn tìm lại chỗ làm hỏng.
 
 ## 7. Khi bị lỗi
 
@@ -168,6 +165,6 @@ Nguồn: [Docker docs: Compose Watch](https://docs.docker.com/compose/how-tos/fi
 
 ## Tóm tắt
 
-- Dự án cuối khóa = dự án cuối track cơ bản, nâng cấp theo từng chương: Watch, tách file, image không root, Trivy, digest.
+- Dự án cuối khóa = dự án cuối track cơ bản, nâng cấp theo từng chương: Watch, tách file, image không root, Trivy, phát hành 2.0.0.
 - Đổi cổng bên trong là breaking change: phát hành `2.0.0`.
 - Tự kiểm tra trên bản clone mới theo definition of done, commit theo từng bước, nộp qua PR có review.

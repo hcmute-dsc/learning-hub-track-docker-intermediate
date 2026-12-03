@@ -12,8 +12,6 @@ capstone: true
 prerequisites:
   - docker-intermediate/secure-images/secure-image-lab
   - docker-intermediate/compose-dev/compose-dev-lab
-  - docker-intermediate/release-images/release-lab
-  - docker-intermediate/under-the-hood/voting-app-reading
 authors: [github:TienNHM]
 spec:
   deliverable: github_repo_or_pr
@@ -26,9 +24,9 @@ spec:
       weight: 10
     - criterion: "Image an toàn: hello-go multi-stage; web và hello không chạy bằng root (whoami không in root); Trivy không còn lỗ hổng CRITICAL trong image tự build, kết quả có trong PR"
       weight: 25
-    - criterion: "Phát hành: my-site và hello-go trên GHCR với tag semver đúng (web đổi cổng là 2.0.0), package public; mọi image không tự build được ghim bằng tag và digest của index"
+    - criterion: "Phát hành: my-site và hello-go trên GHCR với tag semver đúng (web đổi cổng là 2.0.0), package public; mọi image không tự build dùng tag cụ thể, không dùng latest"
       weight: 15
-    - criterion: "README: mục Lúc code (watch, profile) và mục Image (tag, digest, kết quả Trivy); người lạ làm theo được"
+    - criterion: "README: mục Lúc code (watch, profile) và mục Image (tag, kết quả Trivy); người lạ làm theo được"
       weight: 10
     - criterion: "Quy trình nhóm: nộp bằng pull request, commit theo từng bước, có ít nhất một review của bạn khác và đã phản hồi"
       weight: 5

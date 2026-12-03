@@ -159,7 +159,7 @@ docker compose up -d
 docker compose --profile tools up -d
 ```
 
-**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Adminer nghe cổng 8080 bên trong; trên máy ta mở ra **8090** vì 8080 và 8081 đã dành cho `web` và `hello` ở dự án cuối của track cơ bản, và bạn sẽ thêm adminer vào chính dự án đó ở [chương 6](../../06-final-project/lessons/01-project-guide.md). Mở `http://localhost:8090`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
+**Đọc hiểu:** lệnh đầu chạy `web`, `umami`, `db`. Lệnh hai bật thêm `adminer`. Adminer nghe cổng 8080 bên trong; trên máy ta mở ra **8090** vì 8080 và 8081 đã dành cho `web` và `hello` ở dự án cuối của track cơ bản, và bạn sẽ thêm adminer vào chính dự án đó ở [chương 6](../../04-final-project/lessons/01-project-guide.md). Mở `http://localhost:8090`, chọn hệ thống **PostgreSQL**, máy chủ `db`, user và mật khẩu trong `analytics/.env`. Tắt hết, kể cả service của profile: `docker compose --profile tools down`.
 
 ## 4. Kiểm tra kết quả gộp
 

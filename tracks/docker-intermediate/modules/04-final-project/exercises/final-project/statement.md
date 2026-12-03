@@ -7,11 +7,9 @@ Nâng cấp repo dự án cuối của track **Docker cơ bản** (trang web + U
 - **Lúc code:** `develop.watch` cho `web` (`sync` thư mục trang) và `hello` (`rebuild`); `docker compose up --watch` chạy được.
 - **Tách file:** `umami` và `db` nằm trong file riêng, gọi bằng `include`; ít nhất một service (ví dụ `adminer`) nằm trong `profiles`, không chạy mặc định.
 - **Image an toàn:** `hello` (ứng dụng `hello-go`) build multi-stage; `web` và `hello` **không chạy bằng root**; Trivy không còn lỗ hổng **CRITICAL** trong image bạn tự build.
-- **Phát hành:** `my-site` và `hello-go` trên GHCR, tag semver đúng (đổi cổng `web` từ 80 sang 8080 là `2.0.0`), package public. Mọi image bạn không tự build được ghim dạng `tên:tag@sha256:<digest-index>`.
+- **Phát hành:** `my-site` và `hello-go` trên GHCR, tag semver đúng (đổi cổng `web` từ 80 sang 8080 là `2.0.0`), package public. Mọi image bạn không tự build dùng tag cụ thể (ví dụ `postgres:18-alpine`), không dùng `latest`.
 - Vẫn giữ mọi điều của dự án cũ: chạy từ bản clone mới, `.env` ngoài Git, healthcheck, `umami` chờ `db` healthy.
 - **README** có thêm mục **Lúc code** và mục **Image**.
-
-**[Tùy chọn: máy mạnh] Điểm cộng (không bắt buộc, không trừ điểm nếu thiếu):** `hello-go` (hoặc cả `my-site`) được push bản nhiều nền tảng `linux/amd64,linux/arm64`; `docker buildx imagetools inspect` thấy cả hai.
 
 ## Nộp bài
 
@@ -39,6 +37,6 @@ Mentor clone repo, làm đúng theo README, rồi chấm theo rubric 100 điểm
 | Lúc code | 15 | Watch đúng action; sửa trang là thấy, sửa Go là build lại |
 | Tách file | 10 | `include` cho Umami + Postgres, có profile, `config` không lỗi |
 | Image an toàn | 25 | `hello` multi-stage; `web`, `hello` không root; không còn CRITICAL |
-| Phát hành | 15 | Hai image trên GHCR, semver đúng; image bên ngoài ghim digest của index |
+| Phát hành | 15 | Hai image trên GHCR, semver đúng; image bên ngoài dùng tag cụ thể |
 | README | 10 | Có mục Lúc code và Image, người lạ làm theo được |
 | Quy trình nhóm | 5 | PR, commit theo bước, có review và đã phản hồi |
