@@ -172,7 +172,7 @@ File sinh ra là **bản nháp tốt**: thường đã có cache mount và `USER
 
 ## 6. Ngoài thực tế
 
-Trong CI, mỗi lần build thường chạy trên máy mới nên cache mount mất. Người ta dùng thêm cache ngoài (ví dụ `cache-from: type=gha` trong GitHub Actions, track `actions-docker` chương 7). Trên máy dev, cache mount giúp mỗi lần đổi thư viện chỉ mất vài giây thay vì vài phút.
+Trong CI, mỗi lần build thường chạy trên máy mới nên cache mount mất. Người ta dùng thêm cache ngoài (ví dụ `cache-from: type=gha` trong GitHub Actions). Trên máy dev, cache mount giúp mỗi lần đổi thư viện chỉ mất vài giây thay vì vài phút.
 
 ## 7. Khi bị lỗi
 

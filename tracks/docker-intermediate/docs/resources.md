@@ -41,4 +41,4 @@
 ## Học tiếp
 
 - Ghim digest, image nhiều nền tảng, Docker Hub và GHCR, Docker Engine API, orchestration: track [Docker: phát hành image và bên trong Docker](https://learn.hcmute-dsc.io.vn/tracks/docker-release).
-- Muốn build image trong CI với cache: track **GitHub Actions và Docker** (`actions-docker`) chương 7 (`cache-from: type=gha`).
+- Muốn build image trong CI với cache: [Cache khi build trong GitHub Actions](https://docs.docker.com/build/ci/github-actions/cache/) (`cache-from: type=gha`).
