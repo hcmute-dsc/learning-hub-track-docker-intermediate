@@ -75,13 +75,9 @@ Phần đánh dấu **[Tùy chọn: tài khoản]** trong bài cần thêm tài 
 
 Phần đánh dấu **[Tùy chọn: máy mạnh]** cần nhiều RAM hoặc CPU. Máy yếu thì đọc và làm phần nhẹ hơn mà bài gợi ý, hoặc dùng GitHub Codespaces như ghi ở tab **Chuẩn bị máy** của [track cơ bản](https://learn.hcmute-dsc.io.vn/tracks/docker-basics).
 
-**GHCR ([chương 4](../modules/04-release-images/lessons/01-digest-and-pinning.md) và [dự án cuối](../modules/06-final-project/lessons/01-project-guide.md)).** Dùng lại Personal Access Token (classic) quyền `write:packages` như chương 7 của track cơ bản, đăng nhập bằng `docker login ghcr.io`. Không dán token vào bài nộp hay Discord.
+**GHCR ([dự án cuối](../modules/04-final-project/lessons/01-project-guide.md)).** Dùng lại Personal Access Token (classic) quyền `write:packages` như chương 7 của track cơ bản, đăng nhập bằng `docker login ghcr.io`. Không dán token vào bài nộp hay Discord.
 
-**Build nhiều nền tảng trên Linux ([chương 4](../modules/04-release-images/lessons/02-multi-platform.md)).** Docker Desktop có sẵn giả lập QEMU. Docker Engine trên Linux cần cài một lần:
-
-```bash
-docker run --privileged --rm tonistiigi/binfmt --install all
-```
+Ghim digest, build nhiều nền tảng và Docker Engine API nằm ở track [Docker: phát hành image và bên trong Docker](https://learn.hcmute-dsc.io.vn/tracks/docker-release), học sau track này.
 
 ## 5. Khi bị lỗi
 

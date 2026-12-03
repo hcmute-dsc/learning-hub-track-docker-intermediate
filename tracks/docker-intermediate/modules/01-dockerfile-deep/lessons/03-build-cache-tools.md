@@ -32,7 +32,7 @@ docker buildx version
 docker buildx ls
 ```
 
-**Đọc hiểu:** `docker buildx ls` (*list*) liệt kê các builder. Trên Docker Desktop thường thấy builder `desktop-linux` (hoặc `default`) dùng driver `docker`, và dấu `*` đánh dấu builder đang dùng. [Chương 4](../../04-release-images/lessons/02-multi-platform.md#3-chuẩn-bị-builder) sẽ tạo builder riêng để build nhiều nền tảng.
+**Đọc hiểu:** `docker buildx ls` (*list*) liệt kê các builder. Trên Docker Desktop thường thấy builder `desktop-linux` (hoặc `default`) dùng driver `docker`, và dấu `*` đánh dấu builder đang dùng. Track tiếp theo, [Docker: phát hành image](/lessons/01a2316f-3cf0-7663-a8a8-c794278ff07f#3-chuẩn-bị-builder), sẽ tạo builder riêng để build nhiều nền tảng.
 
 ## 2. Chuẩn bị app Node
 

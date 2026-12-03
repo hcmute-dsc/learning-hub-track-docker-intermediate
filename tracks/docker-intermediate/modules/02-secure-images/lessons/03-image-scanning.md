@@ -57,7 +57,7 @@ Image **chỉ có trên máy bạn** (như `hello-go:single`) thì Trivy cần h
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL hello-go:single
 ```
 
-**Đọc hiểu:** `-v /var/run/docker.sock:/var/run/docker.sock` cho container nói chuyện với Docker daemon của máy bạn (chạy được cả trên Docker Desktop cho Windows). Đây là quyền rất lớn, chỉ cho công cụ bạn tin; [chương 5](../../05-under-the-hood/lessons/01-engine-api.md#5-vì-sao-mở-socket-cho-container-khác-là-nguy-hiểm) giải thích vì sao.
+**Đọc hiểu:** `-v /var/run/docker.sock:/var/run/docker.sock` cho container nói chuyện với Docker daemon của máy bạn (chạy được cả trên Docker Desktop cho Windows). Đây là quyền rất lớn, chỉ cho công cụ bạn tin; bài ["Docker Engine API"](/lessons/01a2316f-3cf0-789f-bf7a-195ea4de921e#5-vì-sao-mở-socket-cho-container-khác-là-nguy-hiểm) ở track tiếp theo giải thích vì sao.
 
 ## 3. Đọc báo cáo
 
