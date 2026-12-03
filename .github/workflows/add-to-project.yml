@@ -9,18 +9,21 @@ name: Add to project
 # own API rate limit, so a busy member account can no longer make this job fail
 # (learning-hub-docs#8), and nothing breaks when that member leaves.
 #
-# pull_request_target (not pull_request) so PRs from forks also get added: the job never
-# checks out or runs code from the PR, it only calls the GitHub API with the PR's URL.
+# pull_request, not pull_request_target: since December 2026 GitHub blocks
+# pull_request_target on public repos by default (learning-hub-docs#98). Under
+# pull_request a PR from a fork gets no secrets, so the job skips it; add those by hand.
 on:
   issues:
     types: [opened, reopened, transferred]
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
 
 permissions: {}
 
 jobs:
   add:
+    # Skip PRs from forks: they get no secrets, so the token step would fail
+    if: github.event_name == 'issues' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
